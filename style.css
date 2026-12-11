@@ -49,11 +49,12 @@ p{margin:0 0 1em;text-wrap:pretty}
 .top li a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .7rem;color:var(--mut);text-decoration:none;font-size:.9375rem;font-weight:500}
 .top li a:hover{color:var(--fg)}
 .top li:last-child a{color:var(--fg)}
+.top .secnav{display:none}
 
 /* buttons */
 .cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 .cta.center{justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:0 1.4rem;border-radius:10px;border:1px solid var(--line-2);color:var(--fg);background:transparent;font:600 .9375rem/1 var(--sans);text-decoration:none;transition:border-color .15s,background-color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:0 1.4rem;border-radius:10px;border:1px solid var(--mut);color:var(--fg);background:transparent;font:600 .9375rem/1 var(--sans);text-decoration:none;transition:border-color .15s,background-color .15s}
 .btn:hover{border-color:var(--fg)}
 .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-fg)}
 .btn.primary:hover{filter:brightness(1.1)}
@@ -138,6 +139,7 @@ footer a{color:var(--fg)}
   .steps{grid-template-columns:repeat(3,1fr)}
 }
 @media (min-width:56rem){
+  .top .secnav{display:block}
   .top nav{order:0;width:auto}
   .brand{margin-right:0}
   .top{flex-wrap:nowrap;gap:1.5rem}
@@ -150,4 +152,5 @@ footer a{color:var(--fg)}
   .shots figure{max-width:17rem;justify-self:center}
 }
 @media print{.skip{display:none}}
-.split .sub+p{margin-top:1.75rem}
+.split .sub+p{margin:1.75rem 0 0}
+.split .sub{margin-bottom:0}

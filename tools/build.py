@@ -142,7 +142,11 @@ def build(code):
 <meta property="og:title" content="{html.escape(t["title"])}">
 <meta property="og:description" content="{html.escape(t["desc"])}">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://radar.blinkov.com/img/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Domain Radar: domain expiry tracker and WHOIS lookup for Android">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://radar.blinkov.com/{"ru/" if code == "ru" else ""}">
 <link rel="alternate" hreflang="en" href="https://radar.blinkov.com/">
 <link rel="alternate" hreflang="ru" href="https://radar.blinkov.com/ru/">
@@ -155,7 +159,7 @@ def build(code):
 <header class="wrap top">
 <a class="brand" href="{t["home"]}"><img src="{up}img/icon-192.webp" width="40" height="40" alt="">Domain Radar</a>
 <a class="btn small primary hdr-cta" href="{PLAY}">{t["play_short"]}</a>
-<nav aria-label="{t["nav_aria"]}"><ul>{nav}<li><a href="{other_href}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other_label"]}</a></li></ul></nav>
+<nav class="secnav" aria-label="{t["nav_aria"]}"><ul>{nav}<li><a href="{other_href}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other_label"]}</a></li></ul></nav>
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="h1">
