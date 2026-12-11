@@ -3,122 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Domain Radar: domain expiry tracker and WHOIS lookup</title>
-<meta name="description" content="Track your domains&#x27; expiry dates, get reminders, and look up registrar, dates and name servers of any domain. Free. No accounts, no ads, no analytics. Android.">
+<title>Domain Radar: domain expiry tracker with RDAP and WHOIS</title>
+<meta name="description" content="Free Android app that tracks domain expiry dates and reminds you from 60 days out. RDAP lookups with WHOIS fallback. No accounts, no ads, no analytics.">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#04050b" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
-<meta property="og:title" content="Domain Radar: domain expiry tracker and WHOIS lookup">
-<meta property="og:description" content="Track your domains&#x27; expiry dates, get reminders, and look up registrar, dates and name servers of any domain. Free. No accounts, no ads, no analytics. Android.">
+<meta name="theme-color" content="#0A0B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F3F1" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="Domain Radar: domain expiry tracker with RDAP and WHOIS">
+<meta property="og:description" content="Free Android app that tracks domain expiry dates and reminds you from 60 days out. RDAP lookups with WHOIS fallback. No accounts, no ads, no analytics.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://radar.blinkov.com/img/og-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Domain Radar: domain expiry tracker and WHOIS lookup for Android">
+<meta property="og:image:alt" content="Domain Radar: free Android app that tracks domain expiry dates">
 <meta property="og:site_name" content="Domain Radar">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:url" content="https://radar.blinkov.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Domain Radar: domain expiry tracker and WHOIS lookup">
-<meta name="twitter:description" content="Track your domains&#x27; expiry dates, get reminders, and look up registrar, dates and name servers of any domain. Free. No accounts, no ads, no analytics. Android.">
+<meta name="twitter:title" content="Domain Radar: domain expiry tracker with RDAP and WHOIS">
+<meta name="twitter:description" content="Free Android app that tracks domain expiry dates and reminds you from 60 days out. RDAP lookups with WHOIS fallback. No accounts, no ads, no analytics.">
 <meta name="twitter:image" content="https://radar.blinkov.com/img/og-1200x630.png">
-<meta name="twitter:image:alt" content="Domain Radar: domain expiry tracker and WHOIS lookup for Android">
+<meta name="twitter:image:alt" content="Domain Radar: free Android app that tracks domain expiry dates">
 <link rel="canonical" href="https://radar.blinkov.com/">
 <link rel="alternate" hreflang="en" href="https://radar.blinkov.com/">
 <link rel="alternate" hreflang="ru" href="https://radar.blinkov.com/ru/">
 <link rel="alternate" hreflang="x-default" href="https://radar.blinkov.com/">
 <link rel="icon" href="img/icon-192.png">
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=e3ff8d3be1">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://radar.blinkov.com/#app","name":"Domain Radar","url":"https://radar.blinkov.com/","description":"Track your domains' expiry dates, get reminders, and look up registrar, dates and name servers of any domain. Free. No accounts, no ads, no analytics. Android.","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"en","downloadUrl":"https://play.google.com/store/apps/details?id=com.blinkov.domainradar","installUrl":"https://play.google.com/store/apps/details?id=com.blinkov.domainradar","image":"https://radar.blinkov.com/img/icon-192.png","screenshot":["https://radar.blinkov.com/img/en-tracker.jpg","https://radar.blinkov.com/img/en-detail.jpg","https://radar.blinkov.com/img/en-lookup.jpg"],"featureList":["Your domains","Reminders","WHOIS and name servers","Fits every screen"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"author":{"@type":"Person","@id":"https://blinkov.com/#roman","name":"Roman Blinkov","url":"https://blinkov.com/"}},{"@type":"FAQPage","@id":"https://radar.blinkov.com/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is Domain Radar free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, with no ads and no account to create."}},{"@type":"Question","name":"How accurate are the dates?","acceptedAnswer":{"@type":"Answer","text":"Expiry data comes from public registry records and can be incomplete, delayed or wrong. Confirm important dates with your registrar, and do not rely on the app alone to renew a domain."}},{"@type":"Question","name":"Why do some domains show less data?","acceptedAnswer":{"@type":"Answer","text":"Some registries redact fields or do not offer RDAP. Domain Radar tries RDAP first and falls back to WHOIS for zones without it."}},{"@type":"Question","name":"Do reminders always arrive on time?","acceptedAnswer":{"@type":"Answer","text":"Reminders are created on your device by a once-a-day background check. Phones with aggressive battery savers can delay background work, so keep battery optimization from restricting the app."}},{"@type":"Question","name":"Is my list synced or backed up?","acceptedAnswer":{"@type":"Answer","text":"No. Your list and lookup history stay in the app's private storage and are excluded from cloud backup. Removing a domain, clearing history or uninstalling deletes them."}}]}]}</script>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geistmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=411085f808">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://radar.blinkov.com/#app","name":"Domain Radar","url":"https://radar.blinkov.com/","description":"Free Android app that tracks domain expiry dates and reminds you from 60 days out. RDAP lookups with WHOIS fallback. No accounts, no ads, no analytics.","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"en","image":"https://radar.blinkov.com/img/icon-192.png","screenshot":["https://radar.blinkov.com/img/en-tracker.jpg","https://radar.blinkov.com/img/en-detail.jpg","https://radar.blinkov.com/img/en-lookup.jpg"],"featureList":["All your domains, most urgent first","Seven reminders per domain","Lookup for any domain","RDAP first, WHOIS when needed","Your own notes and dates","Phones, tablets and foldables, dark interface"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"author":{"@type":"Person","@id":"https://blinkov.com/#roman","name":"Roman Blinkov","url":"https://blinkov.com/"}},{"@type":"FAQPage","@id":"https://radar.blinkov.com/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is Domain Radar free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, with no ads and no account to create."}},{"@type":"Question","name":"What exactly leaves my phone?","acceptedAnswer":{"@type":"Answer","text":"The domain name you track or look up, and nothing else. It goes directly to the public registry for that zone, or to the registrar when the registry refers the query there. Those servers see your IP address, as with any connection. The developer sees none of it."}},{"@type":"Question","name":"How accurate are the dates?","acceptedAnswer":{"@type":"Answer","text":"They come from public registry records, which can be incomplete, redacted or delayed. Confirm important dates with your registrar, and do not rely on the app alone to renew a domain."}},{"@type":"Question","name":"Why do some domains show less data?","acceptedAnswer":{"@type":"Answer","text":"Some registries redact fields, and some do not offer RDAP. Domain Radar tries RDAP first and falls back to WHOIS, which returns less structured data."}},{"@type":"Question","name":"Do reminders always arrive on time?","acceptedAnswer":{"@type":"Answer","text":"Reminders are created on your device by a once-a-day background check. Phones with aggressive battery savers can delay background work. Exclude the app from battery optimisation to keep reminders punctual."}},{"@type":"Question","name":"Is my list synced or backed up?","acceptedAnswer":{"@type":"Answer","text":"No. The list and the lookup history stay in the app's private storage and are excluded from cloud backup. Removing a domain, clearing the history or uninstalling the app deletes them. A new phone starts with an empty list."}},{"@type":"Question","name":"Can I check a domain I do not own?","acceptedAnswer":{"@type":"Answer","text":"Yes. Lookup works for any domain. The lookup history is stored on your device, and you can remove entries or clear it."}},{"@type":"Question","name":"Does it work with non-Latin domain names?","acceptedAnswer":{"@type":"Answer","text":"Yes. Internationalised domain names are supported."}},{"@type":"Question","name":"Who makes it?","acceptedAnswer":{"@type":"Answer","text":"Roman Blinkov, a software engineer in Georgia. Domain Radar is an independent tool and is not affiliated with any registry or registrar."}}]}]}</script>
 </head>
-<body>
+<body class="radar">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">
-<a class="brand" href="./"><img src="img/icon-192.webp" width="40" height="40" alt="">Domain Radar</a>
-<a class="btn small primary hdr-cta" href="https://play.google.com/store/apps/details?id=com.blinkov.domainradar">Google Play</a>
-<nav class="secnav" aria-label="Main"><ul><li><a href="#features">Features</a></li><li><a href="#screens">Screens</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li><li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li></ul></nav>
+<div class="sline" aria-hidden="true"></div>
+<header>
+<div class="nav">
+<a class="brand" href="./"><span class="glyph"><img src="img/icon-192.webp" width="28" height="28" alt=""></span>Domain Radar</a>
+<nav aria-label="Main"><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li><li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li></ul></nav>
+<div class="right"><a class="pill sig hide-s" role="link" aria-disabled="true">Coming to Google Play<i class="dot"></i></a><details class="menu"><summary>Menu</summary><div class="sheet"><a href="#features">Features</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="ru/" hreflang="ru" lang="ru">Русский</a></div></details></div>
+</div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="h1">
-<div class="wrap hero-grid">
-<div class="hero-copy">
-<p class="badge">Android &middot; Free &middot; No accounts</p>
-<h1 id="h1">Never lose a domain to a missed renewal.</h1>
-<p class="lead">Domain Radar tracks the expiry dates of your domains and looks up the registrar, dates and name servers of any domain. Your list stays on your phone.</p>
-<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.blinkov.domainradar">Get it on Google Play</a><a class="btn" href="#features">See how it works</a></div>
-<ul class="chips"><li>No accounts</li><li>No ads</li><li>No analytics</li></ul>
-</div>
-<div class="hero-art"><svg class="radar" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-<defs><radialGradient id="sweepfade" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3df2ff" stop-opacity=".0"/><stop offset="1" stop-color="#3df2ff" stop-opacity=".28"/></radialGradient></defs>
-<g class="rr"><circle cx="300" cy="300" r="290"/><circle cx="300" cy="300" r="215"/><circle cx="300" cy="300" r="140"/><circle cx="300" cy="300" r="65"/><path d="M300 10V590M10 300H590"/></g>
-<g class="sweep"><path d="M300 300 L300 10 A290 290 0 0 1 505 95 Z" fill="url(#sweepfade)"/><path class="lead" d="M300 300V10"/></g>
-<circle class="blip" cx="468" cy="150" r="6"/><circle class="blip-ring" cx="468" cy="150" r="16"/>
-</svg><div class="phone"><picture><source srcset="img/en-tracker.webp" type="image/webp"><img src="img/en-tracker.jpg" width="560" height="1244" alt="Domain Radar tracker screen: tracked domains with days left until expiry, most urgent first" fetchpriority="high"></picture></div></div>
-</div>
-</section>
-
-<section id="features" aria-labelledby="f-h">
-<div class="wrap">
-<p class="eyebrow">Features</p>
-<h2 id="f-h">Everything a renewal needs, nothing else.</h2>
-<p class="sub">One list, one countdown, one reminder before it is too late.</p>
-<ul class="cards"><li><span class="n" aria-hidden="true">01</span><h3>Your domains</h3><p>Registrar, name servers, payment and expiry dates, and notes in one list, most urgent first.</p></li><li><span class="n" aria-hidden="true">02</span><h3>Reminders</h3><p>Local notifications 60, 30, 14, 7, 3 and 1 day before expiry, and on the day itself.</p></li><li><span class="n" aria-hidden="true">03</span><h3>WHOIS and name servers</h3><p>Look up any domain over RDAP, with automatic WHOIS fallback. Keep a history of lookups.</p></li><li><span class="n" aria-hidden="true">04</span><h3>Fits every screen</h3><p>Phones and tablets, light or dark, English and Russian.</p></li></ul>
-</div>
-</section>
-
-<section id="how" aria-labelledby="s-h" class="alt">
-<div class="wrap">
-<p class="eyebrow">How it works</p>
-<h2 id="s-h">Three steps, then it watches for you.</h2>
-<ol class="steps"><li><span class="n" aria-hidden="true">1</span><h3>Add a domain</h3><p>Type a domain you own. The app reads its registry record and shows the expiry date.</p></li><li><span class="n" aria-hidden="true">2</span><h3>Watch the countdown</h3><p>Days left, registrar and name servers sit in one list, sorted by what expires soonest.</p></li><li><span class="n" aria-hidden="true">3</span><h3>Get a nudge</h3><p>A reminder arrives before the deadline, so renewal is a task and not an emergency.</p></li></ol>
-</div>
-</section>
-
-<section id="screens" aria-labelledby="g-h">
-<div class="wrap">
-<p class="eyebrow">Screens</p>
-<h2 id="g-h">Built to be read at a glance.</h2>
-</div>
-<div class="wrap">
-<div class="shots" role="region" aria-label="Domain Radar screenshots" tabindex="0"><figure><picture><source srcset="img/en-tracker.webp" type="image/webp"><img src="img/en-tracker.jpg" width="560" height="1244" alt="Domain Radar tracker: four domains with days left, registrar and expiry date" loading="lazy" decoding="async"></picture><figcaption>Tracker</figcaption></figure><figure><picture><source srcset="img/en-detail.webp" type="image/webp"><img src="img/en-detail.jpg" width="560" height="1244" alt="Domain detail screen: 262 days left, expiry date, registrar and name servers" loading="lazy" decoding="async"></picture><figcaption>Domain detail</figcaption></figure><figure><picture><source srcset="img/en-lookup.webp" type="image/webp"><img src="img/en-lookup.jpg" width="560" height="1244" alt="Lookup screen: registrar, dates and name servers for blinkov.com from RDAP" loading="lazy" decoding="async"></picture><figcaption>Lookup</figcaption></figure></div>
-</div>
-</section>
-
-<section id="privacy" aria-labelledby="p-h" class="alt">
-<div class="wrap split">
-<div>
-<p class="eyebrow">Privacy</p>
-<h2 id="p-h">Private by design.</h2>
-<p class="sub">A list of the domains you care about says a lot about your business. Domain Radar keeps it on your phone.</p>
-<p><a class="btn" href="privacy-policy.html">Read the full privacy policy</a></p>
-</div>
-<ul class="facts"><li><h3>No accounts, ads or analytics</h3><p>No crash reporting either. The developer receives nothing from your device.</p></li><li><h3>One kind of network traffic</h3><p>The domain you look up goes to the public registry responsible for it (RDAP over HTTPS, or WHOIS on port 43).</p></li><li><h3>Stored on the device only</h3><p>Your list and history live in the app's private storage and are excluded from cloud backup.</p></li></ul>
-</div>
-</section>
-
-<section id="faq" aria-labelledby="q-h">
-<div class="wrap narrow">
-<p class="eyebrow">Honest limits</p>
-<h2 id="q-h">Questions, answered plainly.</h2>
-<div class="faq"><details><summary>Is Domain Radar free?</summary><p>Yes. It is free, with no ads and no account to create.</p></details><details><summary>How accurate are the dates?</summary><p>Expiry data comes from public registry records and can be incomplete, delayed or wrong. Confirm important dates with your registrar, and do not rely on the app alone to renew a domain.</p></details><details><summary>Why do some domains show less data?</summary><p>Some registries redact fields or do not offer RDAP. Domain Radar tries RDAP first and falls back to WHOIS for zones without it.</p></details><details><summary>Do reminders always arrive on time?</summary><p>Reminders are created on your device by a once-a-day background check. Phones with aggressive battery savers can delay background work, so keep battery optimization from restricting the app.</p></details><details><summary>Is my list synced or backed up?</summary><p>No. Your list and lookup history stay in the app's private storage and are excluded from cloud backup. Removing a domain, clearing history or uninstalling deletes them.</p></details></div>
-</div>
-</section>
-
-<section class="final" aria-labelledby="c-h">
-<div class="wrap">
-<h2 id="c-h">Check your domains before the next renewal.</h2>
-<p class="sub">Free on Google Play. No account needed.</p>
-<div class="cta center"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.blinkov.domainradar">Get it on Google Play</a></div>
-</div>
-</section>
+<section class="hero rhero" aria-labelledby="h1"><div class="wrap"><div class="herobox"><div class="herotext"><p class="label eyebrow"><i class="dot live"></i>Android · Free · No account</p><h1 id="h1">Every domain has an expiry date. Know all of yours.</h1><p class="lead">Domain Radar reads the registry record of each domain you own, counts the days, and reminds you before the date arrives. No account, no ads, no analytics. Your list is stored on your device and nowhere else.</p><div class="ctas"><a class="pill sig" role="link" aria-disabled="true">Coming to Google Play<i class="dot"></i></a><a class="pill sec" href="#how">See how it works</a></div></div><figure class="stage r16x9 herostage"><img src="img/radar/hero.webp" srcset="img/radar/hero@2x.webp 2x" class="fill" width="1280" height="720" alt="" fetchpriority="high"><div class="phones"><div class="phone"><picture><source srcset="img/en-tracker.webp" type="image/webp"><img src="img/en-tracker.jpg" width="560" height="1244" alt="Domain Radar list: four domains with days left, registrar and expiry date" fetchpriority="high"></picture></div><div class="phone"><picture><source srcset="img/en-detail.webp" type="image/webp"><img src="img/en-detail.jpg" width="560" height="1244" alt="Domain detail screen: days left, expiry date, registrar and name servers" loading="lazy" decoding="async"></picture></div></div><i class="tick a"></i><i class="tick b"></i><i class="tick c"></i><i class="tick d"></i><figcaption><span><b>FIG. 01</b> / Every domain is a point on a clock</span></figcaption></figure></div><ul class="chips status-chips"><li class="chip">No accounts</li><li class="chip">No ads</li><li class="chip">No analytics</li></ul></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="label">01 / Why it exists</span><div><h2>Domains do not fail loudly. They lapse.</h2></div><span></span></div><div class="prose big"><p>The renewal notice goes to an address nobody reads any more. The card on file has expired. The person who registered the domain has left. Nothing breaks until the day the site and the mail stop resolving. Domain Radar puts every expiry date in one list and tells you in time.</p></div></div></section>
+<section id="features"><div class="wrap"><div class="sec-head"><span class="label">02 / Features</span><div><h2>One list, one countdown, seven reminders.</h2><p class="s">Everything a renewal needs, and nothing else.</p></div><span></span></div><ul class="feat f3"><li class="fcard"><span class="label">01</span><h3>All your domains, most urgent first</h3><p>Registrar, name servers and paid-till date for each domain in one list. The countdown is colour-coded: green, amber, red, expired.</p></li><li class="fcard"><span class="label">02</span><h3>Seven reminders per domain</h3><p>Notifications 60, 30, 14, 7, 3 and 1 day before expiry, and on the day itself. They are created on your device.</p></li><li class="fcard"><span class="label">03</span><h3>Lookup for any domain</h3><p>Registrar, creation, update and expiry dates, status flags and name servers, read from the public registry. Unregistered names get an "appears available" hint.</p></li><li class="fcard"><span class="label">04</span><h3>RDAP first, WHOIS when needed</h3><p>Lookups use RDAP over HTTPS. Zones without RDAP, such as .ru, .by, .kz, .ua or .de, are looked up over WHOIS. Internationalised names (IDN) are supported.</p></li><li class="fcard"><span class="label">05</span><h3>Your own notes and dates</h3><p>Set a renewal date by hand, note which account pays and where the domain is hosted, copy name servers in one tap.</p></li><li class="fcard"><span class="label">06</span><h3>Phones, tablets and foldables, dark interface</h3><p>An adaptive two-pane layout on large screens. English and Russian.</p></li></ul></div></section>
+<section id="how"><div class="wrap"><div class="sec-head"><span class="label">03 / How it works</span><div><h2>Add a domain once. The app keeps checking.</h2></div><span></span></div><ol class="steps"><li class="step"><span class="n">01</span><h3>Add a domain</h3><p>Type the name. The app asks the registry responsible for its zone and shows the expiry date, registrar and name servers.</p></li><li class="step"><span class="n">02</span><h3>It checks every day</h3><p>A daily background check refreshes the record from the registry, so a renewal shows up without you doing anything.</p></li><li class="step"><span class="n">03</span><h3>It reminds you in time</h3><p>The first reminder comes 60 days out, the last on the day. Renewal becomes a task on a list, not an emergency.</p></li></ol><p class="note mono-note">Lookup path: IANA bootstrap file → registry RDAP server over HTTPS → registrar RDAP server when the registry refers to it. For zones without RDAP: the WHOIS server is found through IANA and queried over TCP port 43. Every request goes directly from your device.</p></div></section>
+<section id="screens"><div class="wrap"><div class="sec-head"><span class="label">04 / Screens</span><div><h2>Readable at a glance.</h2></div><span></span></div><div class="shotrow"><figure><picture><source srcset="img/en-tracker.webp" type="image/webp"><img src="img/en-tracker.jpg" width="560" height="1244" alt="Domain Radar list: four domains with days left, registrar and expiry date" loading="lazy" decoding="async"></picture><figcaption>List</figcaption></figure><figure><picture><source srcset="img/en-detail.webp" type="image/webp"><img src="img/en-detail.jpg" width="560" height="1244" alt="Domain detail screen: days left, expiry date, registrar and name servers" loading="lazy" decoding="async"></picture><figcaption>Domain detail</figcaption></figure><figure><picture><source srcset="img/en-lookup.webp" type="image/webp"><img src="img/en-lookup.jpg" width="560" height="1244" alt="Lookup screen: registrar, dates and name servers of a domain, read over RDAP" loading="lazy" decoding="async"></picture><figcaption>Lookup</figcaption></figure></div></div></section>
+<section id="privacy"><div class="wrap"><div class="sec-head"><span class="label">05 / Privacy</span><div><h2>The app knows your domains. Nobody else does.</h2></div><span></span></div><div class="split"><figure class="stage r4x3 "><img src="img/radar/privacy.svg" class="fill" width="1280" height="960" alt="" loading="lazy" decoding="async"><i class="tick a"></i><i class="tick b"></i><i class="tick c"></i><i class="tick d"></i><figcaption><span><b>FIG. 02</b> / Sealed on the device</span></figcaption></figure><div><div class="prose big"><p>A list of the domains you own says a lot about your business. Domain Radar has no server of its own, so there is nowhere for that list to go.</p></div><ul class="flist"><li><b>Nothing is collected</b> No accounts, no ads, no analytics, no crash reporting. The developer receives nothing from your device.</li><li><b>One kind of traffic</b> The domain name you track or look up is sent to the public registry responsible for its zone, and to the registrar's server when the registry refers the query there. RDAP runs over HTTPS. WHOIS runs on port 43 and is not encrypted by the protocol.</li><li><b>Stored on the device only</b> Your domains, notes and lookup history live in the app's private storage. They are excluded from cloud backup and from device-to-device transfer.</li></ul><p class="more-link"><a class="pill sec" href="privacy-policy.html">Read the full privacy policy</a></p></div></div></div></section>
+<section id="faq"><div class="wrap"><div class="sec-head"><span class="label">06 / Honest limits</span><div><h2>Plain answers.</h2></div><span></span></div><div class="faq"><details><summary><span>Is Domain Radar free?</span><i></i></summary><p>Yes. It is free, with no ads and no account to create.</p></details><details><summary><span>What exactly leaves my phone?</span><i></i></summary><p>The domain name you track or look up, and nothing else. It goes directly to the public registry for that zone, or to the registrar when the registry refers the query there. Those servers see your IP address, as with any connection. The developer sees none of it.</p></details><details><summary><span>How accurate are the dates?</span><i></i></summary><p>They come from public registry records, which can be incomplete, redacted or delayed. Confirm important dates with your registrar, and do not rely on the app alone to renew a domain.</p></details><details><summary><span>Why do some domains show less data?</span><i></i></summary><p>Some registries redact fields, and some do not offer RDAP. Domain Radar tries RDAP first and falls back to WHOIS, which returns less structured data.</p></details><details><summary><span>Do reminders always arrive on time?</span><i></i></summary><p>Reminders are created on your device by a once-a-day background check. Phones with aggressive battery savers can delay background work. Exclude the app from battery optimisation to keep reminders punctual.</p></details><details><summary><span>Is my list synced or backed up?</span><i></i></summary><p>No. The list and the lookup history stay in the app's private storage and are excluded from cloud backup. Removing a domain, clearing the history or uninstalling the app deletes them. A new phone starts with an empty list.</p></details><details><summary><span>Can I check a domain I do not own?</span><i></i></summary><p>Yes. Lookup works for any domain. The lookup history is stored on your device, and you can remove entries or clear it.</p></details><details><summary><span>Does it work with non-Latin domain names?</span><i></i></summary><p>Yes. Internationalised domain names are supported.</p></details><details><summary><span>Who makes it?</span><i></i></summary><p>Roman Blinkov, a software engineer in Georgia. Domain Radar is an independent tool and is not affiliated with any registry or registrar.</p></details></div></div></section>
+<section class="tight"><div class="wrap"><div class="cta"><img src="img/radar/cta.svg" class="fill" width="1400" height="600" alt="" loading="lazy" decoding="async"><h2>Find out what expires next.</h2><p class="sub">Free on Google Play. No account needed.</p><div class="ctarow"><a class="pill sig" role="link" aria-disabled="true">Coming to Google Play<i class="dot"></i></a></div></div></div></section>
 </main>
-<footer>
+<footer class="foot">
 <div class="wrap">
-<ul class="flinks"><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li></ul>
-<p>&copy; 2026 Roman Blinkov. Domain Radar is made by <a href="https://blinkov.com/">Blinkov</a>.</p>
-<p class="small">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+<div class="cols">
+<div><span class="label">Domain Radar</span><p class="stmt">Registry data may be incomplete, redacted or delayed. Always confirm renewal dates with your registrar.</p></div>
+<nav aria-label="Domain Radar"><span class="label">Domain Radar</span>
+<a role="link" aria-disabled="true">Coming to Google Play</a><a href="privacy-policy.html">Privacy policy</a><a href="ru/" hreflang="ru" lang="ru">Русский</a></nav>
+<nav aria-label="Blinkov"><span class="label">Blinkov</span>
+<a class="x" href="https://blinkov.com/"><i class="dot verm"></i>Domain Radar is made by Blinkov.</a><a href="mailto:contact@blinkov.com">contact@blinkov.com</a></nav>
+</div>
+<div class="big" aria-hidden="true">Radar</div>
+<p class="small">© 2026 Roman Blinkov. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </div>
 </footer>
 </body>
