@@ -245,3 +245,16 @@ def build(code):
     path.write_text(out)
 
 for c in L: build(c)
+
+# ---- cache busting ----------------------------------------------------------
+# style.css is cached by browsers (max-age=86400) under a fixed name, so a redeploy could pair
+# new HTML with yesterday's CSS. Every page links it with a content hash instead.
+import hashlib, re
+_css_v = hashlib.sha256((ROOT / "style.css").read_bytes()).hexdigest()[:10]
+for _p in ROOT.rglob("*.html"):
+    if any(part in ("assets-src", "tools", "node_modules", ".firebase", "redirect") for part in _p.relative_to(ROOT).parts):
+        continue
+    _s = _p.read_text()
+    _n = re.sub(r'style\.css(\?v=[0-9a-f]+)?"', f'style.css?v={_css_v}"', _s)
+    if _n != _s:
+        _p.write_text(_n)
