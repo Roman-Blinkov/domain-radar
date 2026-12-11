@@ -8,6 +8,8 @@
         "firebase.json",
         "README.md",
         "docs/**",
+        "assets-src/**",
+        "tools/**",
         "redirect/**",
         "**/.*",
         "**/node_modules/**"

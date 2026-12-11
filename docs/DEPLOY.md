@@ -61,3 +61,7 @@ GitHub Pages (`roman-blinkov.github.io/domain-radar/`) cannot send HTTP redirect
 - The policy contact address appears twice in `privacy-policy.html` (EN, RU). To change both (macOS sed): `sed -i '' 's/OLD_ADDRESS/NEW_ADDRESS/g' privacy-policy.html`.
 - The footer link to the studio points to https://blinkov.com/.
 - Rollback: Firebase console, Hosting, Release history.
+
+## Build
+
+`index.html` and `ru/index.html` are generated: edit `tools/build.py` (EN/RU strings live in one dict each), then run `python3 tools/build.py` (needs ImageMagick `magick` only to read image sizes). `privacy-policy.html` and `404.html` are hand-written; the policy wording must not change. Design rationale: `docs/DESIGN.md`.

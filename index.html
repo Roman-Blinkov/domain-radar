@@ -4,55 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Domain Radar: domain expiry tracker and WHOIS lookup for Android</title>
-<meta name="description" content="Track your domains' expiry dates, get reminders, and look up registrar, dates and name servers of any domain. No accounts, no ads, no analytics. Android.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="description" content="Track your domains&#x27; expiry dates, get reminders, and look up registrar, dates and name servers of any domain. Free. No accounts, no ads, no analytics. Android.">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#04050b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Domain Radar: domain expiry tracker and WHOIS lookup for Android">
-<meta property="og:description" content="Track your domains' expiry dates, get reminders, and look up registrar, dates and name servers of any domain. No accounts, no ads, no analytics.">
+<meta property="og:description" content="Track your domains&#x27; expiry dates, get reminders, and look up registrar, dates and name servers of any domain. Free. No accounts, no ads, no analytics. Android.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://radar.blinkov.com/">
-<link rel="icon" href="img/icon.png">
+<link rel="alternate" hreflang="en" href="https://radar.blinkov.com/">
+<link rel="alternate" hreflang="ru" href="https://radar.blinkov.com/ru/">
+<link rel="icon" href="img/icon-192.png">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#top">Skip to content</a>
-<div class="wrap">
-<header class="top"><a class="brand" href="./"><img src="img/icon.png" width="40" height="40" alt="">Domain Radar</a>
-<nav aria-label="Main"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="privacy-policy.html">Privacy policy</a><a href="ru/" hreflang="ru" lang="ru">Русская версия</a></nav></header>
-<main id="top">
-<div class="hero"><div>
-<span class="badge">Android · no ads · no accounts</span>
-<h1>Never lose a domain to a missed renewal.</h1>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="./"><img src="img/icon-192.webp" width="40" height="40" alt="">Domain Radar</a>
+<a class="btn small primary hdr-cta" href="https://play.google.com/store/apps/details?id=com.blinkov.domainradar">Google Play</a>
+<nav aria-label="Main"><ul><li><a href="#features">Features</a></li><li><a href="#screens">Screens</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li><li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li></ul></nav>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="badge">Android &middot; Free &middot; No accounts</p>
+<h1 id="h1">Never lose a domain to a missed renewal.</h1>
 <p class="lead">Domain Radar tracks the expiry dates of your domains and looks up the registrar, dates and name servers of any domain. Your list stays on your phone.</p>
-<div class="cta"><span class="btn primary" role="note">Google Play listing coming soon</span><a class="btn" href="#features">See how it works</a></div>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.blinkov.domainradar">Get it on Google Play</a><a class="btn" href="#features">See how it works</a></div>
+<ul class="chips"><li>No accounts</li><li>No ads</li><li>No analytics</li></ul>
 </div>
-<img class="phone" src="img/en-1.jpg" width="540" height="1080" fetchpriority="high" alt="Domain Radar tracker screen listing domains sorted by days until expiry">
+<div class="hero-art"><svg class="radar" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+<defs><radialGradient id="sweepfade" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3df2ff" stop-opacity=".0"/><stop offset="1" stop-color="#3df2ff" stop-opacity=".28"/></radialGradient></defs>
+<g class="rr"><circle cx="300" cy="300" r="290"/><circle cx="300" cy="300" r="215"/><circle cx="300" cy="300" r="140"/><circle cx="300" cy="300" r="65"/><path d="M300 10V590M10 300H590"/></g>
+<g class="sweep"><path d="M300 300 L300 10 A290 290 0 0 1 505 95 Z" fill="url(#sweepfade)"/><path class="lead" d="M300 300V10"/></g>
+<circle class="blip" cx="468" cy="150" r="6"/><circle class="blip-ring" cx="468" cy="150" r="16"/>
+</svg><div class="phone"><picture><source srcset="img/en-tracker.webp" type="image/webp"><img src="img/en-tracker.jpg" width="560" height="1244" alt="Domain Radar tracker screen: tracked domains with days left until expiry, most urgent first" fetchpriority="high"></picture></div></div>
 </div>
-<section id="features" aria-labelledby="f-h"><h2 id="f-h">What it does</h2>
-<div class="grid">
-<div class="card"><h3>Your domains</h3><p>Registrar, name servers, payment and expiry dates, and notes in one list, most urgent first.</p></div>
-<div class="card"><h3>Reminders</h3><p>Local notifications 60, 30, 14, 7, 3 and 1 day before expiry, and on the day itself.</p></div>
-<div class="card"><h3>WHOIS and name servers</h3><p>Look up any domain over RDAP, with automatic WHOIS fallback. Keep a history of lookups.</p></div>
-<div class="card"><h3>Fits every screen</h3><p>Phones and tablets, light or dark, English and Russian.</p></div>
-</div>
-<p class="lead">Expiry data comes from public registry records and can be incomplete or wrong. Confirm important dates with your registrar.</p>
 </section>
-<section aria-labelledby="sh"><h2 id="sh">Screenshots</h2>
-<div class="shots" tabindex="0" role="region" aria-labelledby="sh"><img src="img/en-1.jpg" width="540" height="1080" loading="lazy" alt="Domain Radar screenshot 1 of 5"><img src="img/en-2.jpg" width="540" height="1080" loading="lazy" alt="Domain Radar screenshot 2 of 5"><img src="img/en-3.jpg" width="540" height="1080" loading="lazy" alt="Domain Radar screenshot 3 of 5"><img src="img/en-4.jpg" width="540" height="1080" loading="lazy" alt="Domain Radar screenshot 4 of 5"><img src="img/en-5.jpg" width="540" height="1080" loading="lazy" alt="Domain Radar screenshot 5 of 5"></div></section>
-<section id="privacy" aria-labelledby="p-h"><h2 id="p-h">Private by design</h2>
-<ul>
-<li>No accounts, ads, analytics or crash reporting. The developer receives nothing from your device.</li>
-<li>The only network traffic: the domain you look up goes to the public registry responsible for it (RDAP over HTTPS, or WHOIS on port 43).</li>
-<li>Your list and history live only in the app's private storage and are excluded from cloud backup.</li>
-</ul>
-<p><a href="privacy-policy.html">Read the full privacy policy</a></p></section>
-</main>
-<footer><div class="wrap">
-<p>&copy; 2026 Roman Blinkov. Domain Radar is made by <a href="https://blinkov.com/">Blinkov</a>.</p>
-<p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
-</div></footer>
+
+<section id="features" aria-labelledby="f-h">
+<div class="wrap">
+<p class="eyebrow">Features</p>
+<h2 id="f-h">Everything a renewal needs, nothing else.</h2>
+<p class="sub">One list, one countdown, one reminder before it is too late.</p>
+<ul class="cards"><li><span class="n" aria-hidden="true">01</span><h3>Your domains</h3><p>Registrar, name servers, payment and expiry dates, and notes in one list, most urgent first.</p></li><li><span class="n" aria-hidden="true">02</span><h3>Reminders</h3><p>Local notifications 60, 30, 14, 7, 3 and 1 day before expiry, and on the day itself.</p></li><li><span class="n" aria-hidden="true">03</span><h3>WHOIS and name servers</h3><p>Look up any domain over RDAP, with automatic WHOIS fallback. Keep a history of lookups.</p></li><li><span class="n" aria-hidden="true">04</span><h3>Fits every screen</h3><p>Phones and tablets, light or dark, English and Russian.</p></li></ul>
 </div>
+</section>
+
+<section id="how" aria-labelledby="s-h" class="alt">
+<div class="wrap">
+<p class="eyebrow">How it works</p>
+<h2 id="s-h">Three steps, then it watches for you.</h2>
+<ol class="steps"><li><span class="n" aria-hidden="true">1</span><h3>Add a domain</h3><p>Type a domain you own. The app reads its registry record and shows the expiry date.</p></li><li><span class="n" aria-hidden="true">2</span><h3>Watch the countdown</h3><p>Days left, registrar and name servers sit in one list, sorted by what expires soonest.</p></li><li><span class="n" aria-hidden="true">3</span><h3>Get a nudge</h3><p>A reminder arrives before the deadline, so renewal is a task and not an emergency.</p></li></ol>
+</div>
+</section>
+
+<section id="screens" aria-labelledby="g-h">
+<div class="wrap">
+<p class="eyebrow">Screens</p>
+<h2 id="g-h">Built to be read at a glance.</h2>
+</div>
+<div class="wrap">
+<div class="shots" role="region" aria-label="Domain Radar screenshots" tabindex="0"><figure><picture><source srcset="img/en-tracker.webp" type="image/webp"><img src="img/en-tracker.jpg" width="560" height="1244" alt="Domain Radar tracker: four domains with days left, registrar and expiry date" loading="lazy" decoding="async"></picture><figcaption>Tracker</figcaption></figure><figure><picture><source srcset="img/en-detail.webp" type="image/webp"><img src="img/en-detail.jpg" width="560" height="1244" alt="Domain detail screen: 262 days left, expiry date, registrar and name servers" loading="lazy" decoding="async"></picture><figcaption>Domain detail</figcaption></figure><figure><picture><source srcset="img/en-lookup.webp" type="image/webp"><img src="img/en-lookup.jpg" width="560" height="1244" alt="Lookup screen: registrar, dates and name servers for blinkov.com from RDAP" loading="lazy" decoding="async"></picture><figcaption>Lookup</figcaption></figure></div>
+</div>
+</section>
+
+<section id="privacy" aria-labelledby="p-h" class="alt">
+<div class="wrap split">
+<div>
+<p class="eyebrow">Privacy</p>
+<h2 id="p-h">Private by design.</h2>
+<p class="sub">A list of the domains you care about says a lot about your business. Domain Radar keeps it on your phone.</p>
+<p><a class="btn" href="privacy-policy.html">Read the full privacy policy</a></p>
+</div>
+<ul class="facts"><li><h3>No accounts, ads or analytics</h3><p>No crash reporting either. The developer receives nothing from your device.</p></li><li><h3>One kind of network traffic</h3><p>The domain you look up goes to the public registry responsible for it (RDAP over HTTPS, or WHOIS on port 43).</p></li><li><h3>Stored on the device only</h3><p>Your list and history live in the app's private storage and are excluded from cloud backup.</p></li></ul>
+</div>
+</section>
+
+<section id="faq" aria-labelledby="q-h">
+<div class="wrap narrow">
+<p class="eyebrow">Honest limits</p>
+<h2 id="q-h">Questions, answered plainly.</h2>
+<div class="faq"><details><summary>Is Domain Radar free?</summary><p>Yes. It is free, with no ads and no account to create.</p></details><details><summary>How accurate are the dates?</summary><p>Expiry data comes from public registry records and can be incomplete, delayed or wrong. Confirm important dates with your registrar, and do not rely on the app alone to renew a domain.</p></details><details><summary>Why do some domains show less data?</summary><p>Some registries redact fields or do not offer RDAP. Domain Radar tries RDAP first and falls back to WHOIS for zones without it.</p></details><details><summary>Do reminders always arrive on time?</summary><p>Reminders are created on your device by a once-a-day background check. Phones with aggressive battery savers can delay background work, so keep battery optimization from restricting the app.</p></details><details><summary>Is my list synced or backed up?</summary><p>No. Your list and lookup history stay in the app's private storage and are excluded from cloud backup. Removing a domain, clearing history or uninstalling deletes them.</p></details></div>
+</div>
+</section>
+
+<section class="final" aria-labelledby="c-h">
+<div class="wrap">
+<h2 id="c-h">Check your domains before the next renewal.</h2>
+<p class="sub">Free on Google Play. No account needed.</p>
+<div class="cta center"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.blinkov.domainradar">Get it on Google Play</a></div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<ul class="flinks"><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li></ul>
+<p>&copy; 2026 Roman Blinkov. Domain Radar is made by <a href="https://blinkov.com/">Blinkov</a>.</p>
+<p class="small">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+</div>
+</footer>
 </body>
 </html>
