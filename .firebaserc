@@ -1,0 +1,17 @@
+{
+  "projects": {
+    "default": "domain-radar-app"
+  },
+  "targets": {
+    "domain-radar-app": {
+      "hosting": {
+        "radar": [
+          "radar-blinkov"
+        ],
+        "legacy": [
+          "domain-radar-app"
+        ]
+      }
+    }
+  }
+}
