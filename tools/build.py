@@ -2,6 +2,8 @@
 """Generates index.html (EN) and ru/index.html (RU) from one template so the two stay in sync.
 Run: python3 tools/build.py   (needs `magick` only to read image sizes). privacy-policy.html is hand-written: do not generate."""
 import pathlib, html, subprocess
+import json, datetime, re as _re
+TODAY = datetime.date.today().isoformat()
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAY = "https://play.google.com/store/apps/details?id=com.blinkov.domainradar"
 STUDIO = "https://blinkov.com/"
@@ -19,7 +21,7 @@ def pic(up, base, alt, eager=False, sizes="(min-width: 60rem) 280px, 70vw"):
 L = {
 "en": dict(
   lang="en", up="", home="./", other="ru/", other_label="Русский", other_lang="ru", pre="en-",
-  title="Domain Radar: domain expiry tracker and WHOIS lookup for Android",
+  title="Domain Radar: domain expiry tracker and WHOIS lookup",
   desc="Track your domains' expiry dates, get reminders, and look up registrar, dates and name servers of any domain. Free. No accounts, no ads, no analytics. Android.",
   skip="Skip to content", nav_aria="Main",
   nav=[("#features", "Features"), ("#screens", "Screens"), ("#privacy", "Privacy"), ("#faq", "FAQ")],
@@ -65,8 +67,8 @@ L = {
 ),
 "ru": dict(
   lang="ru", up="../", home="./", other="../", other_label="English", other_lang="en", pre="ru-",
-  title="Domain Radar: учёт сроков доменов и WHOIS-проверка для Android",
-  desc="Следите за сроками доменов, получайте напоминания и проверяйте регистратора, даты и серверы имён любого домена. Бесплатно. Без аккаунтов, рекламы и аналитики. Android.",
+  title="Domain Radar: учёт сроков доменов и WHOIS-проверка",
+  desc="Следите за сроками доменов, получайте напоминания и смотрите регистратора, даты и серверы имён любого домена. Бесплатно, без аккаунтов и рекламы. Android.",
   skip="К содержанию", nav_aria="Основное меню",
   nav=[("#features", "Возможности"), ("#screens", "Экраны"), ("#privacy", "Приватность"), ("#faq", "Вопросы")],
   play="Скачать в Google Play", play_short="Google Play", policy="../privacy-policy.html", policy_label="Политика",
@@ -117,6 +119,23 @@ ART = '''<svg class="radar" viewBox="0 0 600 600" aria-hidden="true" focusable="
 <circle class="blip" cx="468" cy="150" r="6"/><circle class="blip-ring" cx="468" cy="150" r="16"/>
 </svg>'''
 
+def plain(s):
+    return _re.sub(r"\s+", " ", html.unescape(_re.sub(r"<[^>]+>", "", s))).strip()
+
+def ld_block(code, t):
+    base = "https://radar.blinkov.com/" + ("ru/" if code == "ru" else "")
+    app = {"@type": "MobileApplication", "@id": base + "#app", "name": "Domain Radar", "url": base, "description": t["desc"],
+           "operatingSystem": "Android", "applicationCategory": "UtilitiesApplication", "inLanguage": t["lang"],
+           "downloadUrl": PLAY, "installUrl": PLAY, "image": "https://radar.blinkov.com/img/icon-192.png",
+           "screenshot": [f"https://radar.blinkov.com/img/{t['pre']}{k}.jpg" for k, _, _ in t["shots"]],
+           "featureList": [plain(a) for a, _ in t["feats"]],
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
+           "author": {"@type": "Person", "@id": STUDIO + "#roman", "name": "Roman Blinkov", "url": STUDIO}}
+    faq = {"@type": "FAQPage", "@id": base + "#faq", "inLanguage": t["lang"], "mainEntity": [
+        {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in t["faq"]]}
+    data = json.dumps({"@context": "https://schema.org", "@graph": [app, faq]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{data}</script>\n'
+
 def build(code):
     t = L[code]; up = t["up"]
     nav = "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in t["nav"])
@@ -146,14 +165,23 @@ def build(code):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Domain Radar: domain expiry tracker and WHOIS lookup for Android">
+<meta property="og:site_name" content="Domain Radar">
+<meta property="og:locale" content="{"ru_RU" if code == "ru" else "en_US"}">
+<meta property="og:locale:alternate" content="{"en_US" if code == "ru" else "ru_RU"}">
+<meta property="og:url" content="https://radar.blinkov.com/{"ru/" if code == "ru" else ""}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(t["title"])}">
+<meta name="twitter:description" content="{html.escape(t["desc"])}">
+<meta name="twitter:image" content="https://radar.blinkov.com/img/og-1200x630.png">
+<meta name="twitter:image:alt" content="Domain Radar: domain expiry tracker and WHOIS lookup for Android">
 <link rel="canonical" href="https://radar.blinkov.com/{"ru/" if code == "ru" else ""}">
 <link rel="alternate" hreflang="en" href="https://radar.blinkov.com/">
 <link rel="alternate" hreflang="ru" href="https://radar.blinkov.com/ru/">
+<link rel="alternate" hreflang="x-default" href="https://radar.blinkov.com/">
 <link rel="icon" href="{up}img/icon-192.png">
 <link rel="preload" href="{up}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}style.css">
-</head>
+{ld_block(code, t)}</head>
 <body>
 <a class="skip" href="#main">{t["skip"]}</a>
 <header class="wrap top">
@@ -245,6 +273,34 @@ def build(code):
     path.write_text(out)
 
 for c in L: build(c)
+
+AGENTS = ["Googlebot", "Bingbot", "DuckDuckBot", "Applebot", "Applebot-Extended", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+          "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai", "PerplexityBot", "Perplexity-User", "CCBot", "Bytespider",
+          "Amazonbot", "cohere-ai", "Meta-ExternalAgent", "YouBot", "MistralAI-User"]
+(ROOT / "robots.txt").write_text("# Search engines and AI crawlers are welcome. Content may be read, indexed and cited.\n" + "".join(
+    f"User-agent: {a}\nAllow: /\n\n" for a in AGENTS) + "User-agent: *\nAllow: /\n\nSitemap: https://radar.blinkov.com/sitemap.xml\n")
+_B = "https://radar.blinkov.com/"
+def _alts():
+    return "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{_B}{u}"/>' for h, u in (("en", ""), ("ru", "ru/"), ("x-default", "")))
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    + "".join(f"<url><loc>{_B}{u}</loc><lastmod>{TODAY}</lastmod>{_alts()}</url>\n" for u in ("", "ru/"))
+    + f"<url><loc>{_B}privacy-policy.html</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n")
+_e, _r = L["en"], L["ru"]
+(ROOT / "llms.txt").write_text(f"""# Domain Radar
+
+> Domain Radar is a free Android app that tracks when your domains expire, sends reminders, and looks up registrar, dates and name servers from public RDAP and WHOIS records. No accounts, no ads, no analytics. Made by Blinkov ({STUDIO}). Contact: {CONTACT}.
+
+## Product
+- [Home page (English)]({_B}): features, screens, privacy and FAQ
+- [Home page (Russian)]({_B}ru/): the same in Russian
+- [Google Play]({PLAY}): install the app
+- [Privacy policy]({_B}privacy-policy.html): English and Russian
+
+## FAQ
+""" + "".join(f"- {plain(q)} {plain(a)}\n" for q, a in _e["faq"]) + f"""
+## Optional
+- [Blinkov, the studio behind the app]({STUDIO})
+""")
 
 # ---- cache busting ----------------------------------------------------------
 # style.css is cached by browsers (max-age=86400) under a fixed name, so a redeploy could pair

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://radar.blinkov.com/</loc></url>
-<url><loc>https://radar.blinkov.com/privacy-policy.html</loc></url>
-<url><loc>https://radar.blinkov.com/ru/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://radar.blinkov.com/</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://radar.blinkov.com/"/><xhtml:link rel="alternate" hreflang="ru" href="https://radar.blinkov.com/ru/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://radar.blinkov.com/"/></url>
+<url><loc>https://radar.blinkov.com/ru/</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://radar.blinkov.com/"/><xhtml:link rel="alternate" hreflang="ru" href="https://radar.blinkov.com/ru/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://radar.blinkov.com/"/></url>
+<url><loc>https://radar.blinkov.com/privacy-policy.html</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>

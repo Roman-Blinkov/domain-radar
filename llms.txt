@@ -1,0 +1,19 @@
+# Domain Radar
+
+> Domain Radar is a free Android app that tracks when your domains expire, sends reminders, and looks up registrar, dates and name servers from public RDAP and WHOIS records. No accounts, no ads, no analytics. Made by Blinkov (https://blinkov.com/). Contact: contact@blinkov.com.
+
+## Product
+- [Home page (English)](https://radar.blinkov.com/): features, screens, privacy and FAQ
+- [Home page (Russian)](https://radar.blinkov.com/ru/): the same in Russian
+- [Google Play](https://play.google.com/store/apps/details?id=com.blinkov.domainradar): install the app
+- [Privacy policy](https://radar.blinkov.com/privacy-policy.html): English and Russian
+
+## FAQ
+- Is Domain Radar free? Yes. It is free, with no ads and no account to create.
+- How accurate are the dates? Expiry data comes from public registry records and can be incomplete, delayed or wrong. Confirm important dates with your registrar, and do not rely on the app alone to renew a domain.
+- Why do some domains show less data? Some registries redact fields or do not offer RDAP. Domain Radar tries RDAP first and falls back to WHOIS for zones without it.
+- Do reminders always arrive on time? Reminders are created on your device by a once-a-day background check. Phones with aggressive battery savers can delay background work, so keep battery optimization from restricting the app.
+- Is my list synced or backed up? No. Your list and lookup history stay in the app's private storage and are excluded from cloud backup. Removing a domain, clearing history or uninstalling deletes them.
+
+## Optional
+- [Blinkov, the studio behind the app](https://blinkov.com/)
