@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0A0B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F3F1" media="(prefers-color-scheme: light)">
+<meta name="robots" content="noindex">
+<title>Maintenance · Технические работы | Domain Radar</title>
+<!-- Served by HAProxy as a 503 (docs/MAINTENANCE.md): one self-contained file, no scripts, no external requests.
+     Keep it under 12 KB: HAProxy on milan returns the whole file from one buffer. Tokens copy style.css (.radar: dark first, green signal). -->
+<style>
+:root{--bg:#0A0B0D;--surface:#121316;--ink:#ECEEF0;--ink-2:#A0A6AE;--ink-3:#7C838C;--line:rgba(236,238,240,.12);--line-strong:rgba(236,238,240,.28);--signal:#4DF0A0;--signal-text:#4DF0A0;--on-signal:#04140C;
+--sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--m:clamp(1.25rem,5vw,4rem)}
+@media (prefers-color-scheme:light){:root{--bg:#F2F3F1;--surface:#fff;--ink:#0C0D10;--ink-2:#52585F;--ink-3:#636A72;--line:rgba(12,13,16,.12);--line-strong:rgba(12,13,16,.40);--signal-text:#0A7A4A}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.nav{margin:12px auto 0;width:min(calc(100% - 2*var(--m)),80rem);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px;border:1px solid var(--line);border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em;font-size:1.0625rem}
+.brand svg{width:22px;height:22px}
+.state{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;font:500 .75rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px color-mix(in srgb,var(--signal) 22%,transparent)}
+main{flex:1;width:min(calc(100% - 2*var(--m)),80rem);margin:0 auto;padding:clamp(3rem,9vw,7rem) 0 4rem;display:grid;gap:3rem;align-content:center}
+@media (min-width:900px){main{grid-template-columns:1.15fr .85fr;align-items:center}}
+.label{display:flex;align-items:center;gap:10px;font:500 .75rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+h1{margin:18px 0 0;font-size:clamp(2.6rem,7vw,5.5rem);line-height:.98;letter-spacing:-.045em;font-weight:600}
+.lead{margin:22px 0 0;max-width:34em;font-size:clamp(1.0625rem,1.4vw,1.25rem);color:var(--ink-2)}
+.ru{margin-top:2.25rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.ru h2{margin:0;font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.1;letter-spacing:-.035em;font-weight:600}
+.ru p{margin:12px 0 0;max-width:34em;color:var(--ink-2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
+.pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--signal);background:var(--signal);color:var(--on-signal);font-weight:560;font-size:.9375rem;text-decoration:none}
+.pill .dot{background:var(--on-signal);box-shadow:none}
+.pill:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.stage{position:relative;margin:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:24px}
+.stage svg{display:block;width:100%;height:auto}
+.stage figcaption{margin-top:14px;font:500 .6875rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.spec{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.spec li{display:grid;grid-template-columns:8.5rem 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.875rem;color:var(--ink-2)}
+.spec b{font:500 .6875rem/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+footer{width:min(calc(100% - 2*var(--m)),80rem);margin:0 auto;padding:20px 0 28px;border-top:1px solid var(--line);font:500 .75rem/1.4 var(--mono);letter-spacing:.06em;color:var(--ink-3)}
+@media (prefers-reduced-motion:no-preference){.nav .dot{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<header class="nav">
+<span class="brand"><svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8.5" opacity=".45"/><circle cx="11" cy="11" r="4.5"/><path d="M11 11l6-6" stroke="#4DF0A0"/><circle cx="17" cy="5" r="1.8" fill="#4DF0A0" stroke="none"/></svg>Domain Radar</span>
+<span class="state"><i class="dot"></i>503</span>
+</header>
+<main>
+<section>
+<p class="label"><i class="dot"></i>Maintenance</p>
+<h1>Back shortly.</h1>
+<p class="lead">The website is down for planned work on its server. The app is not affected: your list and reminders live on your phone and keep working.</p>
+<div class="ru" lang="ru">
+<p class="label">Технические работы</p>
+<h2>Скоро вернёмся.</h2>
+<p>На сервере сайта идут плановые работы. Приложение это не затрагивает: список доменов и напоминания хранятся на телефоне и работают как обычно.</p>
+</div>
+<div class="ctas"><a class="pill" href="mailto:contact@blinkov.com">contact@blinkov.com<i class="dot"></i></a></div>
+</section>
+<figure class="stage">
+<svg viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+<g opacity=".3"><circle cx="160" cy="110" r="100"/><circle cx="160" cy="110" r="70"/></g>
+<circle cx="160" cy="110" r="40" opacity=".6"/>
+<path d="M60 110h200M160 10v200" opacity=".2" stroke-dasharray="3 6"/>
+<path d="M160 110L231 39" stroke="#4DF0A0"/>
+<path d="M160 110L231 39A100 100 0 0 1 260 110z" fill="#4DF0A0" fill-opacity=".12" stroke="none"/>
+<circle cx="160" cy="110" r="4" fill="#4DF0A0" stroke="none"/>
+</svg>
+<figcaption>Fig. 503 / Sweep paused</figcaption>
+<ul class="spec">
+<li><b>Status</b><span>Planned work, not a failure</span></li>
+<li><b>The app</b><span>Works offline, as usual</span></li>
+<li><b>Next step</b><span>Reload this page later</span></li>
+</ul>
+</figure>
+</main>
+<footer>radar.blinkov.com</footer>
+</body>
+</html>
