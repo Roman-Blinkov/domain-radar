@@ -11,11 +11,13 @@ full description in `~/Projects/oracle/docs/MAINTENANCE.md`.
 cd ~/Projects/oracle
 ./scripts/site-maintenance.sh on radar         # radar.blinkov.com: the page, 503
 ./scripts/site-maintenance.sh status
+./scripts/site-maintenance.sh on --all radar # the page for Tailscale too
 ./scripts/site-maintenance.sh off radar        # the site again
 ```
 
-Tailscale keeps seeing the real site, so you can check your work. To see the page from Tailscale:
-`curl -H 'X-Maintenance-Preview: 1' https://radar.blinkov.com/`.
+With plain `on`, Tailscale keeps seeing the real site, so you can check your work; to see the page from Tailscale:
+`curl -H 'X-Maintenance-Preview: 1' https://radar.blinkov.com/`. With `on --all`, Tailscale gets the page too; to see the real
+site: `curl -H 'X-Maintenance-Bypass: 1' https://radar.blinkov.com/`. Each switch takes up to 15 seconds (HAProxy reload).
 
 ## Editing the page
 
@@ -27,5 +29,5 @@ Tailscale keeps seeing the real site, so you can check your work. To see the pag
 - Put the new version on milan: `cd ~/Projects/oracle && ./scripts/site-maintenance.sh pages` (copies the file, checks
   the config and reloads HAProxy if the rules are installed).
 
-State on 12 December 2026: the page is on milan (`/opt/headscale/haproxy/acl/maintenance/radar.html`), the rules
-are not yet in `haproxy.cfg`; `./scripts/site-maintenance.sh install` adds them once.
+State on 12 December 2026: the page is on milan (`/opt/headscale/haproxy/acl/maintenance/radar.html`) and the
+rules are in the live `haproxy.cfg` (`install` was run). Both maps are empty, so the site is served as usual.
