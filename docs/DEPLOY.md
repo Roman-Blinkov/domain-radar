@@ -1,67 +1,48 @@
-# Deploy: Domain Radar product site (Firebase Hosting)
+# Deploy: Domain Radar product site (nginx on host `milan`)
 
-Project `domain-radar-app`. Two hosting sites, both configured in `firebase.json`:
+Firebase Hosting is not used any more. Since 11 Dec 2026 the site `https://radar.blinkov.com/` is served by nginx on host `milan` from `/opt/sites/radar`. The files `firebase.json` and `.firebaserc` are history; do not run `firebase deploy`.
 
-| target | site id | what it serves |
-|---|---|---|
-| `radar` | `radar-blinkov` (create it) | the real site, custom domain `radar.blinkov.com` |
-| `legacy` | `domain-radar-app` (default site, URL https://domain-radar-app.web.app) | only 301 redirects to `https://radar.blinkov.com/<same path>` |
-
-Final URLs: site `https://radar.blinkov.com/`, privacy policy `https://radar.blinkov.com/privacy-policy.html` (this path must never change; set it in Play Console and `WHOIS_PRIVACY_URL`).
-
-## One-time (lead, owner account)
-
-```sh
-firebase login
-firebase hosting:sites:create radar-blinkov --project domain-radar-app
-firebase target:apply hosting radar radar-blinkov --project domain-radar-app     # already in .firebaserc; only if missing
-firebase target:apply hosting legacy domain-radar-app --project domain-radar-app # same
-```
-
-## Local check
-
-```sh
-python3 -m http.server 8080 --directory .   # http://localhost:8080/
-firebase emulators:start --only hosting --project domain-radar-app   # applies the real headers
-```
+The privacy policy URL `https://radar.blinkov.com/privacy-policy.html` must never change (it is set in Play Console and `WHOIS_PRIVACY_URL`).
 
 ## Deploy
 
-Deploy the real site first, attach the domain, verify, and only then deploy the redirect site.
+Run from the repo root.
+
 ```sh
-firebase deploy --only hosting:radar --project domain-radar-app
+# 1. build (the app is live on Google Play)
+python3 tools/build.py --play-live
+
+# 2. backup of what is served now
+ssh milan 'cp -a /opt/sites/radar /opt/sites/radar.bak-$(date -u +%Y%m%d%H%M%S)'
+
+# 3. publish only the site files
+rsync -a --delete --exclude .DS_Store \
+  index.html 404.html privacy-policy.html robots.txt sitemap.xml llms.txt style.css \
+  ru brand fonts img \
+  milan:/opt/sites/radar/
+
+# 4. permissions
+ssh milan 'chmod -R a+rX /opt/sites/radar'
 ```
-Optional preview: `firebase hosting:channel:deploy preview --only radar --expires 1d`
 
-## Custom domain radar.blinkov.com
+Note: `--delete` applies inside the sent directories (`ru`, `brand`, `fonts`, `img`). A stale top-level file has to be removed on `milan` by hand.
 
-1. Firebase console, project domain-radar-app, Hosting, site `radar-blinkov`, Add custom domain, enter `radar.blinkov.com`.
-2. The console shows the exact records. Expected: a TXT verification record and an A record (the console lists the IPs; blinkov.com itself already uses Hosting IPs 151.101.1.195 and 151.101.65.195) or a CNAME, for the host `radar`. The owner adds them at the DNS host (Rackspace DNS, stabletransit.com).
-3. blinkov.com has no CAA record, so Firebase can issue the certificate. If a CAA record is added later it must allow `letsencrypt.org` and `pki.goog`.
-4. Wait for the console to show "Connected" (certificate issuance takes minutes to a few hours). Watch the console status; do not script a polling loop.
-5. Verify:
+## What is published
+
+Published: `index.html`, `ru/`, `brand/`, `privacy-policy.html`, `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt`, `style.css`, `fonts/`, `img/`.
+
+Not published (the list that used to be the `firebase.json` ignore list, plus the maintenance page): `docs/`, `tools/`, `assets-src/`, `redirect/`, `maintenance/`, `firebase.json`, `.firebaserc`, `README.md`, every dotfile and dot directory.
+
+## Headers
+
+Firebase used to send the security and cache headers from `firebase.json`. nginx on `milan` must send the same (its config is outside this repo): the strict CSP (exact value in `firebase.json`, first `Content-Security-Policy` entry: `default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; ...`), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, long immutable cache for `fonts/` and `img/`, and `style.css?v=<hash>` busting. The site has no inline styles and no scripts, so the CSP must stay that strict.
+
+## Check after deploy
+
 ```sh
-curl -sI https://radar.blinkov.com/privacy-policy.html | head -20   # 200 + security headers
-curl -sI https://radar.blinkov.com/nope | head -3                    # 404
+curl -sI https://radar.blinkov.com/ | head -20
+curl -sI https://radar.blinkov.com/brand/ | head -5
+curl -s https://radar.blinkov.com/privacy-policy.html | head -5
 ```
 
-## Redirect the old URLs
-
-After step 5 works:
-```sh
-firebase deploy --only hosting:legacy --project domain-radar-app
-curl -sI https://domain-radar-app.web.app/privacy-policy.html | head -5   # 301 to https://radar.blinkov.com/privacy-policy.html
-```
-GitHub Pages (`roman-blinkov.github.io/domain-radar/`) cannot send HTTP redirects. In the GitHub repo `domain-radar`, replace `index.html` and `privacy-policy.html` with the stubs in `docs/github-pages-stub/` (meta refresh plus a visible link) and push. Keep the stubs forever so old links keep working. Do this only after the Firebase site is live.
-
-## Notes
-
-- Never remove `/privacy-policy.html`. `cleanUrls` is off on purpose.
-- HSTS is sent as `max-age=31536000; includeSubDomains` (no preload, since this is a subdomain). Do not submit blinkov.com to hstspreload.org. For a gentle first rollout set `max-age=300` in `firebase.json` and raise it after a day.
-- The policy contact address appears twice in `privacy-policy.html` (EN, RU). To change both (macOS sed): `sed -i '' 's/OLD_ADDRESS/NEW_ADDRESS/g' privacy-policy.html`.
-- The footer link to the studio points to https://blinkov.com/.
-- Rollback: Firebase console, Hosting, Release history.
-
-## Build
-
-`index.html` and `ru/index.html` are generated: edit `tools/build.py` (EN/RU strings live in one dict each), then run `python3 tools/build.py` (needs ImageMagick `magick` only to read image sizes). `privacy-policy.html` and `404.html` are hand-written; the policy wording must not change. Design rationale: `docs/DESIGN.md`.
+Rollback: `ssh milan 'rsync -a --delete /opt/sites/radar.bak-<stamp>/ /opt/sites/radar/'`.

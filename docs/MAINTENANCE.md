@@ -22,7 +22,7 @@ site: `curl -H 'X-Maintenance-Bypass: 1' https://radar.blinkov.com/`. Each switc
 ## Editing the page
 
 - One self-contained file: styles inside, no scripts, no fonts or images from the network. The tokens copy
-  `style.css` (`.radar`: dark first, green signal, light by the system setting).
+  `style.css` (`.radar`: brand v3 tokens: Paper/Lilac/Leaf, night by the system setting).
 - Keep it under 12 KB: HAProxy on milan returns the whole file from one 16 KB buffer.
 - The copy says the app is not affected: the list and reminders live on the phone. Keep that true.
 - Look at it locally: open the file in a browser.

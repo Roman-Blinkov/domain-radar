@@ -1,9 +1,9 @@
 # Domain Radar copy, v2 (site EN and RU, Google Play EN and RU)
 
-Status: final draft for Roman's review. Sources of fact: `tools/build.py` (current site copy), `privacy-policy.html`, `store/listing-en-US.md` and `store/listing-ru-RU.md` in the app repository, and `BRIEF-v2.md` in the studio site.
+Status: live copy; revised 13 Dec 2026 for brand v3 (free with no limits and no purchases, light and night themes). Sources of fact: `tools/build.py` (current site copy), `privacy-policy.html`, `store/listing-en-US.md` and `store/listing-ru-RU.md` in the app repository, and `BRIEF-v2.md` in the studio site.
 The EN and RU texts are written separately. They carry the same facts, not the same sentences.
 The privacy policy page is legal text and is not reworded here.
-One release condition remains (section 7).
+The light theme condition of section 7 is closed: the app ships light and night themes (brand v3), so the site says "light and dark" (`APP_HAS_LIGHT = True` in `tools/build.py`).
 
 ---
 
@@ -111,7 +111,7 @@ Lookup path: IANA bootstrap file → registry RDAP server over HTTPS → registr
 **H2:** Plain answers.
 
 **Is Domain Radar free?**
-Yes. It is free, with no ads and no account to create.
+Yes. It is free, with no limits on the number of domains, no ads, no account to create and nothing to buy.
 
 **What exactly leaves my phone?**
 The domain name you track or look up, and nothing else. It goes directly to the public registry for that zone, or to the registrar when the registry refers the query there. Those servers see your IP address, as with any connection. The developer sees none of it.
@@ -254,7 +254,7 @@ Roman Blinkov, a software engineer in Georgia. Domain Radar is an independent to
 **H2:** Прямые ответы.
 
 **Domain Radar бесплатный?**
-Да. Приложение бесплатное, без рекламы и без регистрации.
+Да. Приложение бесплатное: без ограничений по числу доменов, без рекламы, без регистрации и без встроенных покупок.
 
 **Что именно уходит с телефона?**
 Имя домена, который вы отслеживаете или проверяете, и больше ничего. Оно уходит напрямую публичному реестру этой зоны или регистратору, если реестр на него ссылается. Эти серверы видят ваш IP-адрес, как при любом соединении. Разработчик не видит ничего.
@@ -429,6 +429,6 @@ Domain Radar — независимый инструмент. Он не связ
 
 One item stays open. Everything else was closed by Roman and the lead.
 
-1. **Light and dark themes: requires app v2 theme; until then say dark.** The released build is dark-only. A light theme comes with the app redesign, so the site and Play copy say "light and dark". Do not publish those lines before the v2 theme ships. Until then use "Dark interface" on the site (features item 6, EN and RU) and in both Play listings.
+1. **Closed 13 Dec 2026: the app ships light and night themes (brand v3).** Earlier note: requires app v2 theme; until then say dark. The released build is dark-only. A light theme comes with the app redesign, so the site and Play copy say "light and dark". Do not publish those lines before the v2 theme ships. Until then use "Dark interface" on the site (features item 6, EN and RU) and in both Play listings.
 
 Closed: devices are "phones, tablets and foldables" (Chromebooks are not promised). Russian date terms follow the app's own strings: «Оплачен до» (paid-till), «Истекает» (expires), «Дата окончания по реестру» (registry expiry). The contact address is `contact@blinkov.com`. The Russian policy sentence about purchases is already removed from the live policy.

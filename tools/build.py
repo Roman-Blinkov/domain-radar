@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generates the Domain Radar site (design v2, "Cross-section"): index.html (EN), ru/index.html (RU),
-privacy-policy.html (chrome only, body from tools/policy-body.html, never reworded), 404.html,
-robots.txt, sitemap.xml, llms.txt.
+"""Generates the Domain Radar site (brand v3, "Lilac", docs/BRAND.md): index.html (EN), ru/index.html (RU),
+brand/index.html (public brand book, rendered from docs/BRAND.md), privacy-policy.html (chrome only, body from
+tools/policy-body.html, never reworded), 404.html, robots.txt, sitemap.xml, llms.txt.
 Run: python3 tools/build.py
 Copy source of truth: docs/COPY-v2.md, parsed here, so a copy edit is a rebuild.
 Images: tools/standins.py (SVG stand-ins until real renders are placed in assets-src/img/radar/<name>.png).
@@ -9,15 +9,15 @@ The app screenshots in img/ are real."""
 import pathlib, html, json, datetime, re, sys, hashlib, subprocess
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import standins
+import standins, brandmd
 
 # ---- CONFIG -----------------------------------------------------------------
 PLAY = "https://play.google.com/store/apps/details?id=com.blinkov.domainradar"
 STUDIO = "https://blinkov.com/"
 CONTACT = "contact@blinkov.com"
 BASE = "https://radar.blinkov.com/"
-# The released app is dark-only until the v2 theme ships (COPY-v2 section 7). Flip when the light theme is public.
-APP_HAS_LIGHT = False
+# The app ships light and night themes since brand v3 (COPY-v2 section 7). False would make the copy say "dark interface".
+APP_HAS_LIGHT = True
 # -----------------------------------------------------------------------------
 
 import argparse, shutil
@@ -157,25 +157,17 @@ assert all(len(d["feats"]) == 6 and len(d["steps"]) == 3 and len(d["facts"]) == 
 UI = {
     "en": dict(lang="en", up="", home="./", other="ru/", other_label="Русский", other_lang="ru", pre="en-", locale="en_US", alt_locale="ru_RU",
                nav=[("#features", "Features"), ("#how", "How it works"), ("#privacy", "Privacy"), ("#faq", "FAQ")], play_short="Google Play",
-               policy="privacy-policy.html", policy_label="Privacy policy", contact="Contact", menu="Menu", nav_aria="Main", studio_label="Blinkov",
+               policy="privacy-policy.html", policy_label="Privacy policy", contact="Contact", legal_label="Legal notice", legal_url="https://blinkov.com/legal/",
+               brand="brand/", brand_label="Brand book", menu="Menu", nav_aria="Main", studio_label="Blinkov",
                ogalt="Domain Radar: free Android app that tracks domain expiry dates"),
     "ru": dict(lang="ru", up="../", home="./", other="../", other_label="English", other_lang="en", pre="ru-", locale="ru_RU", alt_locale="en_US",
                nav=[("#features", "Возможности"), ("#how", "Как это работает"), ("#privacy", "Приватность"), ("#faq", "Вопросы")], play_short="Google Play",
-               policy="../privacy-policy.html", policy_label="Политика конфиденциальности", contact="Контакты", menu="Меню", nav_aria="Основное меню",
+               policy="../privacy-policy.html", policy_label="Политика конфиденциальности", contact="Контакты", legal_label="Правовая информация", legal_url="https://blinkov.com/ru/legal/",
+               brand="../brand/", brand_label="Фирменный стиль (EN)", menu="Меню", nav_aria="Основное меню",
                studio_label="Blinkov", ogalt="Domain Radar: бесплатное приложение для Android, следит за сроками доменов"),
 }
 
 # ---- images -----------------------------------------------------------------
-class Figs:
-    n = 0
-
-def fig(name, up, ratio, caption, cls="", eager=False, alt="", extra=""):
-    Figs.n += 1
-    img = standins.tag(name, up, ROOT, SRC, alt=alt, eager=eager)
-    return (f'<figure class="stage r{ratio.replace(":", "x")} {cls}">{img}{extra}'
-            '<i class="tick a"></i><i class="tick b"></i><i class="tick c"></i><i class="tick d"></i>'
-            f'<figcaption><span><b>FIG. {Figs.n:02d}</b> / {html.escape(caption)}</span></figcaption></figure>')
-
 def size(rel):
     return subprocess.run(["magick", "identify", "-format", "%w %h", str(ROOT / rel)], capture_output=True, text=True).stdout.split()
 
@@ -186,12 +178,18 @@ def pic(up, base, alt, eager=False):
             f'<img src="{up}{base}.jpg" width="{w}" height="{h}" alt="{html.escape(alt)}"{load}></picture>')
 
 # ---- chrome -----------------------------------------------------------------
-GLYPH_IMG = '<img src="{up}img/icon-192.webp" width="28" height="28" alt="">'
+SOON = {"en": "Coming to Google Play", "ru": "Скоро в Google Play"}
+
+def play_btn(cls, label, code):
+    """Google Play button (Leaf pill): a link when the app is public, otherwise a disabled 'coming soon' button of the same style."""
+    if PLAY_LIVE:
+        return f'<a class="btn {cls}" href="{PLAY}">{label}</a>'
+    return f'<a class="btn {cls}" role="link" aria-disabled="true">{SOON[code]}</a>'
 
 def head(title, desc, url, up, ui, alternates="", robots=False, ld="", og=True):
     ogt = ""
     if og:
-        ogt = f'''<meta property="og:title" content="{html.escape(title)}">
+        ogt = f"""<meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="{BASE}img/og-1200x630.png">
@@ -207,77 +205,70 @@ def head(title, desc, url, up, ui, alternates="", robots=False, ld="", og=True):
 <meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="twitter:image" content="{BASE}img/og-1200x630.png">
 <meta name="twitter:image:alt" content="{html.escape(ui["ogalt"])}">
-'''
+"""
     rb = '<meta name="robots" content="noindex">\n' if robots else f'<link rel="canonical" href="{url}">\n'
-    return f'''<!doctype html>
+    return f"""<!doctype html>
 <html lang="{ui["lang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0A0B0D" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F2F3F1" media="(prefers-color-scheme: light)">
-{ogt}{rb}{alternates}<link rel="icon" href="{up}img/icon-192.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1A2B" media="(prefers-color-scheme: dark)">
+{ogt}{rb}{alternates}<link rel="icon" href="{up}img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{up}img/icon-192.png">
 <link rel="preload" href="{up}fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}fonts/geistmono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}style.css">
 {ld}</head>
-'''
+"""
 
-def header(ui, d, up, home, with_nav=True, other=None):
+def header(ui, d, up, home, with_nav=True):
     nav = menu = ""
+    lang = f'<a href="{ui["other"]}" hreflang="{ui["other_lang"]}" lang="{ui["other_lang"]}">{ui["other_label"]}</a>'
     if with_nav:
         nav = "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in ui["nav"])
         menu = "".join(f'<a href="{h}">{n}</a>' for h, n in ui["nav"])
-    lang = f'<a href="{ui["other"]}" hreflang="{ui["other_lang"]}" lang="{ui["other_lang"]}">{ui["other_label"]}</a>'
-    nav_html = f'<nav aria-label="{ui["nav_aria"]}"><ul>{nav}<li>{lang}</li></ul></nav>' if with_nav else "<span></span>"
-    right = (play_btn("sig hide-s", ui["play_short"], d["code"]) +
-             f'<details class="menu"><summary>{ui["menu"]}</summary><div class="sheet">{menu}{lang}</div></details>') if with_nav else (
-             play_btn("sig", ui["play_short"], d["code"]))
-    return f'''<body class="radar">
+    nav_html = f'<nav class="nav" aria-label="{ui["nav_aria"]}"><ul>{nav}<li>{lang}</li></ul></nav>' if with_nav else ""
+    right = play_btn("sm hide-s", ui["play_short"], d["code"])
+    if with_nav:
+        right += f'<details class="menu"><summary>{ui["menu"]}</summary><div class="sheet">{menu}{lang}</div></details>'
+    return f"""<body>
 <a class="skip" href="#main">{html.escape(d["skip"])}</a>
-<div class="sline" aria-hidden="true"></div>
-<header>
-<div class="nav">
-<a class="brand" href="{home}"><span class="glyph">{GLYPH_IMG.format(up=up)}</span>Domain Radar</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="{home}"><img src="{up}img/icon-192.png" width="32" height="32" alt="">Domain Radar</a>
 {nav_html}
 <div class="right">{right}</div>
 </div>
 </header>
-'''
+"""
 
 def footer(ui, d, up):
     play_link = f'<a href="{PLAY}">Google Play</a>' if PLAY_LIVE else f'<a role="link" aria-disabled="true">{SOON[d["code"]]}</a>'
-    return f'''<footer class="foot">
+    brand = ui.get("brand", up + "brand/")
+    return f"""<footer class="foot">
 <div class="wrap">
 <div class="cols">
-<div><span class="label">Domain Radar</span><p class="stmt">{html.escape(d["disc"])}</p></div>
+<div><span class="mark"><img src="{up}img/icon-192.png" width="28" height="28" alt="">Domain Radar</span><p class="stmt">{html.escape(d["disc"])}</p></div>
 <nav aria-label="Domain Radar"><span class="label">Domain Radar</span>
-{play_link}<a href="{ui["policy"]}">{html.escape(ui["policy_label"])}</a><a href="{ui["other"]}" hreflang="{ui["other_lang"]}" lang="{ui["other_lang"]}">{ui["other_label"]}</a></nav>
+{play_link}<a href="{ui.get("policy", up + "privacy-policy.html")}">{html.escape(ui["policy_label"])}</a><a href="{brand}">{html.escape(ui.get("brand_label", "Brand book"))}</a><a href="{ui["other"]}" hreflang="{ui["other_lang"]}" lang="{ui["other_lang"]}">{ui["other_label"]}</a></nav>
 <nav aria-label="Blinkov"><span class="label">Blinkov</span>
-<a class="x" href="{STUDIO}"><i class="dot verm"></i>{html.escape(re.sub(r"\s*\(.*", "", d["foot"]))}</a><a href="mailto:{CONTACT}">{CONTACT}</a></nav>
+<a href="{STUDIO}">{html.escape(re.sub(r"\s*\(.*", "", d["foot"]))}</a><a href="mailto:{CONTACT}">{CONTACT}</a><a href="{ui["legal_url"]}">{html.escape(ui["legal_label"])}</a></nav>
 </div>
-<div class="big" aria-hidden="true">Radar</div>
 <p class="small">{html.escape(d["copy"])} {html.escape(d["tm"])}</p>
 </div>
 </footer>
 </body>
 </html>
-'''
+"""
 
-def sechead(idx, label, h2, sub_=""):
-    s = f'<p class="s">{inline(sub_)}</p>' if sub_ else ""
-    return f'<div class="sec-head"><span class="label">{idx:02d} / {html.escape(label)}</span><div><h2>{html.escape(h2)}</h2>{s}</div><span></span></div>'
-
-SOON = {"en": "Coming to Google Play", "ru": "Скоро в Google Play"}
-
-def play_btn(cls, label, code):
-    """Google Play pill: a link when the app is public, otherwise a disabled 'coming soon' button of the same style."""
-    if PLAY_LIVE:
-        return f'<a class="pill {cls}" href="{PLAY}">{label}<i class="dot"></i></a>'
-    return f'<a class="pill {cls}" role="link" aria-disabled="true">{SOON[code]}<i class="dot"></i></a>'
+def sechead(label, h2, lead=""):
+    s = f'<p class="lead">{inline(lead)}</p>' if lead else ""
+    return f'<div class="sec-head"><p class="eyebrow">{html.escape(label)}</p><h2>{html.escape(h2)}</h2>{s}</div>'
 
 # ---- JSON-LD ----------------------------------------------------------------
 def ld_block(d, ui, url):
@@ -297,53 +288,53 @@ def ld_block(d, ui, url):
 def build(code):
     d, ui = D[code], UI[code]
     up = ui["up"]
-    Figs.n = 0
     url = BASE + ("ru/" if code == "ru" else "")
     alts = (f'<link rel="alternate" hreflang="en" href="{BASE}">\n<link rel="alternate" hreflang="ru" href="{BASE}ru/">\n'
             f'<link rel="alternate" hreflang="x-default" href="{BASE}">\n')
     shots = [(k, d["caps"][i], d["alts"][i]) for i, k in enumerate(("tracker", "detail", "lookup"))]
-    phones = "".join(f'<div class="phone">{pic(up, "img/%s%s" % (ui["pre"], k), a, eager=(i == 0))}</div>'
-                     for i, (k, _, a) in enumerate(shots[:2]))
-    hero_stage = fig("radar/hero", up, "16:9", "Every domain is a point on a clock", cls="herostage", eager=True, extra=f'<div class="phones">{phones}</div>')
     cta = d["cta"]
-    herotext = (f'<div class="herotext"><p class="label eyebrow"><i class="dot live"></i>{html.escape(d["badge"])}</p>'
+    ring = standins.tag("radar/hero", up, ROOT, SRC, alt="", cls="ring")
+    phone = f'<div class="phone">{pic(up, "img/%s%s" % (ui["pre"], shots[0][0]), d["hero_alt"], eager=True)}</div>'
+    herotext = (f'<div class="herotext"><p class="eyebrow"><i class="dot"></i>{html.escape(d["badge"])}</p>'
                 f'<h1 id="h1">{html.escape(d["h1"])}</h1><p class="lead">{inline(d["lead"])}</p>'
-                f'<div class="ctas">{play_btn("sig", html.escape(cta[0]), d["code"])}'
-                f'<a class="pill sec" href="#how">{html.escape(cta[1])}</a></div></div>')
-    chips = '<ul class="chips status-chips">' + "".join(f'<li class="chip">{html.escape(c)}</li>' for c in d["chips"]) + "</ul>"
-    out = f'<section class="hero rhero" aria-labelledby="h1"><div class="wrap"><div class="herobox">{herotext}{hero_stage}</div>{chips}</div></section>\n'
+                f'<div class="ctas">{play_btn("", html.escape(cta[0]), d["code"])}'
+                f'<a class="btn ghost" href="#how">{html.escape(cta[1])}</a></div>'
+                '<ul class="chips">' + "".join(f'<li class="chip">{html.escape(c)}</li>' for c in d["chips"]) + "</ul></div>")
+    out = (f'<section class="hero band" aria-labelledby="h1"><div class="wrap herogrid">{herotext}'
+           f'<div class="heroart">{ring}{phone}</div></div></section>\n')
 
     e, h2, body = d["pr"]
-    out += (f'<section><div class="wrap">{sechead(1, e, h2)}<div class="prose big"><p>{inline(body)}</p></div></div></section>\n')
+    out += f'<section class="sec"><div class="wrap"><div class="statement"><p class="eyebrow">{html.escape(e)}</p><h2>{html.escape(h2)}</h2><p>{inline(body)}</p></div></div></section>\n'
 
     e, h2, lead = d["f"]
-    cards = "".join(f'<li class="fcard"><span class="label">{i:02d}</span><h3>{inline(a)}</h3><p>{inline(b)}</p></li>' for i, (a, b) in enumerate(d["feats"], 1))
-    out += f'<section id="features"><div class="wrap">{sechead(2, e, h2, lead)}<ul class="feat f3">{cards}</ul></div></section>\n'
+    cards = "".join(f'<li class="fcard"><i class="ico"></i><h3>{inline(a)}</h3><p>{inline(b)}</p></li>' for a, b in d["feats"])
+    out += f'<section class="sec alt" id="features"><div class="wrap">{sechead(e, h2, lead)}<ul class="feat">{cards}</ul></div></section>\n'
 
     e, h2 = d["w"]
-    steps = "".join(f'<li class="step"><span class="n">{i:02d}</span><h3>{inline(a)}</h3><p>{inline(b)}</p></li>' for i, (a, b) in enumerate(d["steps"], 1))
-    out += (f'<section id="how"><div class="wrap">{sechead(3, e, h2)}<ol class="steps">{steps}</ol>'
-            f'<p class="note mono-note">{inline(d["tech"])}</p></div></section>\n')
+    steps = "".join(f'<li class="step"><span class="n">{i}</span><h3>{inline(a)}</h3><p>{inline(b)}</p></li>' for i, (a, b) in enumerate(d["steps"], 1))
+    out += (f'<section class="sec" id="how"><div class="wrap">{sechead(e, h2)}<ol class="steps">{steps}</ol>'
+            f'<p class="note">{inline(d["tech"])}</p></div></section>\n')
 
     e, h2 = d["s"]
-    figs = "".join(f'<figure>{pic(up, "img/%s%s" % (ui["pre"], k), a)}<figcaption>{html.escape(c)}</figcaption></figure>' for k, c, a in shots)
-    out += f'<section id="screens"><div class="wrap">{sechead(4, e, h2)}<div class="shotrow">{figs}</div></div></section>\n'
+    figs = "".join(f'<figure><div class="phone">{pic(up, "img/%s%s" % (ui["pre"], k), a)}</div><figcaption>{html.escape(c)}</figcaption></figure>' for k, c, a in shots)
+    out += f'<section class="sec alt" id="screens"><div class="wrap">{sechead(e, h2)}<div class="shotrow">{figs}</div></div></section>\n'
 
     e, h2, lead = d["v"]
     facts = "".join(f'<li><b>{inline(a)}</b> {inline(b)}</li>' for a, b in d["facts"])
-    pstage = fig("radar/privacy", up, "4:3", "Sealed on the device")
-    out += (f'<section id="privacy"><div class="wrap">{sechead(5, e, h2)}<div class="split">{pstage}<div>'
-            f'<div class="prose big"><p>{inline(lead)}</p></div><ul class="flist">{facts}</ul>'
-            f'<p class="more-link"><a class="pill sec" href="{ui["policy"]}">{html.escape(d["policy_link"])}</a></p></div></div></div></section>\n')
+    pimg = standins.tag("radar/privacy", up, ROOT, SRC, alt="", cls="")
+    out += (f'<section class="sec" id="privacy"><div class="wrap"><div class="split"><div class="art">{pimg}</div><div>'
+            f'<p class="eyebrow">{html.escape(e)}</p><h2 class="h2s">{html.escape(h2)}</h2>'
+            f'<div class="prose big sp"><p>{inline(lead)}</p></div><ul class="flist">{facts}</ul>'
+            f'<p class="more"><a class="btn ghost" href="{ui["policy"]}">{html.escape(d["policy_link"])}</a></p></div></div></div></section>\n')
 
     e, h2 = d["q"]
     faq = "".join(f"<details><summary><span>{html.escape(q)}</span><i></i></summary><p>{inline(a)}</p></details>" for q, a in d["faq"])
-    out += f'<section id="faq"><div class="wrap">{sechead(6, e, h2)}<div class="faq">{faq}</div></div></section>\n'
+    out += f'<section class="sec alt" id="faq"><div class="wrap">{sechead(e, h2)}<div class="faq">{faq}</div></div></section>\n'
 
     ch, cb, cc = d["c"]
-    cimg = standins.tag("radar/cta", up, ROOT, SRC, alt="")
-    out += (f'<section class="tight"><div class="wrap"><div class="cta">{cimg}<h2>{html.escape(ch)}</h2><p class="sub">{inline(cb)}</p>'
-            f'<div class="ctarow">{play_btn("sig", html.escape(cc), d["code"])}</div></div></div></section>\n')
+    cimg = standins.tag("radar/cta", up, ROOT, SRC, alt="", cls="art-bg")
+    out += (f'<section class="sec tight"><div class="wrap"><div class="cta band">{cimg}<div class="ctatext"><h2>{html.escape(ch)}</h2><p>{inline(cb)}</p>'
+            f'<div class="ctas">{play_btn("", html.escape(cc), d["code"])}</div></div></div></div></section>\n')
 
     doc = (head(d["title"], d["desc"], url, up, ui, alternates=alts, ld=ld_block(d, ui, url)) + header(ui, d, up, ui["home"]) +
            f'<main id="main">\n{out}</main>\n' + footer(ui, d, up))
@@ -355,26 +346,44 @@ def build_policy():
     d, ui = D["en"], UI["en"]
     body = (REPO / "tools" / "policy-body.html").read_text()
     url = BASE + "privacy-policy.html"
-    ui2 = dict(ui, nav=[("./", "Domain Radar"), ("#en", "English"), ("#ru", "Русский")], other="./", other_label="Domain Radar", other_lang="en")
+    ui2 = dict(ui, other="./", other_label="Domain Radar", other_lang="en")
     doc = (head(d["ptitle"], d["pdesc"], url, "", ui) + header(ui2, d, "", "./", with_nav=False) +
-           f'<main id="main">\n<div class="wrap tight"><nav class="chips" aria-label="Language"><a class="chip" href="#en" lang="en">English</a><a class="chip" href="#ru" lang="ru">Русский</a></nav><div class="prose doc">\n{body}</div></div>\n</main>\n' + footer(ui, d, ""))
+           f'<main id="main">\n<div class="wrap tightwrap"><nav class="chips nav-chips" aria-label="Language"><a class="chip" href="#en" lang="en">English</a><a class="chip" href="#ru" lang="ru">Русский</a></nav><div class="doc">\n{body}</div></div>\n</main>\n' + footer(ui, d, ""))
     (ROOT / "privacy-policy.html").write_text(doc)
 
 def build_404():
     d, ui = D["en"], UI["en"]
     h1, b, btn = d["nf"]
-    img = standins.tag("radar/404", BASE_PATH, ROOT, SRC, alt="")
-    body = (f'<section class="pagehead"><div class="wrap"><p class="label eyebrow"><i class="dot live"></i>404</p><h1>{html.escape(h1)}</h1>'
-            f'<p class="lead">{html.escape(b)}</p><p class="ctarow"><a class="pill sig" href="{BASE_PATH}">{html.escape(btn)}<i class="dot"></i></a></p>'
-            f'<figure class="stage r16x9">{img}<i class="tick a"></i><i class="tick b"></i><i class="tick c"></i><i class="tick d"></i></figure></div></section>')
+    img = standins.tag("radar/404", BASE_PATH, ROOT, SRC, alt="", cls="")
+    body = (f'<section class="pagehead"><div class="wrap"><p class="eyebrow"><i class="dot"></i>404</p><h1>{html.escape(h1)}</h1>'
+            f'<p class="lead">{html.escape(b)}</p><p class="ctas"><a class="btn" href="{BASE_PATH}">{html.escape(btn)}</a></p>'
+            f'<div class="art">{img}</div></div></section>')
+    ui404 = dict(ui, policy=BASE_PATH + "privacy-policy.html", brand=BASE_PATH + "brand/", other=BASE_PATH + "ru/")
     doc = (head("Page not found | Domain Radar", "Page not found.", BASE, BASE_PATH, ui, robots=True, og=False) + header(ui, d, BASE_PATH, BASE_PATH, with_nav=False) +
-           f'<main id="main">\n{body}\n</main>\n' + footer(ui, d, BASE_PATH))
+           f'<main id="main">\n{body}\n</main>\n' + footer(ui404, d, BASE_PATH))
     (ROOT / "404.html").write_text(doc)
+
+def build_brand():
+    d, ui = D["en"], UI["en"]
+    up = "../"
+    md = (REPO / "docs" / "BRAND.md").read_text()
+    toc, body = brandmd.render(md, up)
+    css = (REPO / "style.css").read_text()
+    missing = sorted({h for h in re.findall(r'class="[^"]*\b(?:h|f|b)-([0-9A-F]{6})\b', body)} - set(re.findall(r"\.h-([0-9A-F]{6})\{", css)))
+    assert not missing, f"style.css lacks colour classes for {missing}"
+    url = BASE + "brand/"
+    desc = "Domain Radar brand book, version 3 (Lilac): purpose, colour with measured contrast, typography, the icon, shape, imagery and voice."
+    ui2 = dict(ui, other="../", other_label="Domain Radar", other_lang="en", policy="../privacy-policy.html", brand="./")
+    doc = (head("Domain Radar brand book", desc, url, up, ui) + header(ui2, d, up, "../", with_nav=False) +
+           f'<main id="main">\n<div class="wrap tightwrap"><div class="bb">{toc}<article class="bbody">\n{body}\n</article></div></div>\n</main>\n' + footer(ui2, d, up))
+    (ROOT / "brand").mkdir(exist_ok=True)
+    (ROOT / "brand" / "index.html").write_text(doc)
 
 for c in D:
     build(c)
 build_policy()
 build_404()
+build_brand()
 
 # ---- crawlers ---------------------------------------------------------------
 AGENTS = ["Googlebot", "Bingbot", "DuckDuckBot", "Applebot", "Applebot-Extended", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User",
@@ -386,7 +395,7 @@ def _alts():
     return "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{BASE}{u}"/>' for h, u in (("en", ""), ("ru", "ru/"), ("x-default", "")))
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod>{_alts()}</url>\n" for u in ("", "ru/"))
-    + f"<url><loc>{BASE}privacy-policy.html</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n")
+    + f"<url><loc>{BASE}privacy-policy.html</loc><lastmod>{TODAY}</lastmod></url>\n<url><loc>{BASE}brand/</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n")
 e, r = D["en"], D["ru"]
 (ROOT / "llms.txt").write_text(f"""# Domain Radar
 
@@ -396,6 +405,7 @@ e, r = D["en"], D["ru"]
 - [Home page (English)]({BASE}): features, screens, privacy and FAQ
 - [Home page (Russian)]({BASE}ru/): {r["llms"]}
 {f"- [Google Play]({PLAY}): install the app" + chr(10) if PLAY_LIVE else ""}- [Privacy policy]({BASE}privacy-policy.html): {e["pllms"]}
+- [Brand book]({BASE}brand/): colours, typography, icon and voice of Domain Radar
 
 ## FAQ
 """ + "".join(f"- {txt(q)} {txt(a)}\n" for q, a in e["faq"]) + f"""
