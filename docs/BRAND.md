@@ -120,8 +120,8 @@ Status is never shown by colour alone: every status chip has a word and a number
 - **Geist** for all interface and site text. Neutral, modern, wide Cyrillic support, open licence (OFL).
 - **Geist Mono** for identifiers only: domain names, dates, DNS records, day counts in tables. A domain name is
   data, so it is always mono, never in quotes.
-- Sentence case everywhere (titles, buttons, headings). No all-caps labels with wide tracking, except the tiny
-  eyebrow label (11-12 px Geist Mono, uppercase, tracking 0.08 em).
+- Sentence case everywhere: titles, buttons, headings, field labels and the small section labels above
+  headings (Geist 500, 14 px, Ink 3). No all-caps labels with wide tracking: they read as a terminal, not a garden.
 - Numbers that change (day counts) use tabular figures.
 
 | Style | Size / line | Weight |
