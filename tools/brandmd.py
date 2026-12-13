@@ -141,7 +141,7 @@ def specimen():
             '<div class="specrow"><small>Body small, 14/20, 400</small><span class="ty-small t">Registry data may be incomplete, redacted or delayed.</span></div>'
             '<div class="specrow"><small>Label, 14/20, 500</small><span class="ty-label t">Remind me 30 days before</span></div>'
             '<div class="specrow"><small>Mono for domains, 16/22, 500</small><span class="ty-mono t">blinkov.com  03/19/2028  93 days</span></div>'
-            '<div class="specrow"><small>Eyebrow, 12, mono, uppercase, 0.08 em</small><span class="ty-eyebrow t">Android · Free · No account</span></div></div>')
+            '<div class="specrow"><small>Section label, 14/20, 500, sentence case</small><span class="ty-eyebrow t">Android · Free · No account</span></div></div>')
 
 
 def logo(up):
