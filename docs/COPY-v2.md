@@ -33,9 +33,9 @@ Navigation: Features · How it works · Privacy · FAQ · language switch. Heade
 
 **H1:** Every domain has an expiry date. Know all of yours.
 
-**Lead:** Domain Radar reads the registry record of each domain you own, counts the days, and reminds you before the date arrives. No account, no ads, no analytics. Your list is stored on your device and nowhere else.
+**Lead:** Domain Radar reads the registry record of each domain you own, counts the days, and sends reminders before the date. No account, no ads, no analytics. Your list is stored only on your device; each domain is looked up in its public registry, which sees the name and your IP address.
 
-**CTAs:** `Get it on Google Play` · `See how it works`
+**CTAs:** `Install from Google Play` · `See how it works`
 
 **Chips:** No accounts · No ads · No analytics
 
@@ -94,11 +94,11 @@ Lookup path: IANA bootstrap file → registry RDAP server over HTTPS → registr
 
 **Eyebrow:** Privacy
 
-**H2:** The app knows your domains. Nobody else does.
+**H2:** The developer never sees your domains.
 
-**Lead:** A list of the domains you own says a lot about your business. Domain Radar has no server of its own, so there is nowhere for that list to go.
+**Lead:** A list of the domains you own says a lot about your business. Domain Radar has no server of its own, so the developer receives no list. Registries still see the names you look up.
 
-1. **Nothing is collected.** No accounts, no ads, no analytics, no crash reporting. The developer receives nothing from your device.
+1. **The developer collects nothing.** No accounts, no ads, no analytics, no crash reporting. The developer receives nothing from your device.
 2. **One kind of traffic.** The domain name you track or look up is sent to the public registry responsible for its zone, and to the registrar's server when the registry refers the query there. RDAP runs over HTTPS. WHOIS runs on port 43 and is not encrypted by the protocol.
 3. **Stored on the device only.** Your domains, notes and lookup history live in the app's private storage. They are excluded from cloud backup and from device-to-device transfer.
 
@@ -111,10 +111,10 @@ Lookup path: IANA bootstrap file → registry RDAP server over HTTPS → registr
 **H2:** Plain answers.
 
 **Is Domain Radar free?**
-Yes. It is free, with no limits on the number of domains, no ads, no account to create and nothing to buy.
+Yes. This version is free: no ads, no account, no limit on domains and nothing to buy.
 
 **What exactly leaves my phone?**
-The domain name you track or look up, and nothing else. It goes directly to the public registry for that zone, or to the registrar when the registry refers the query there. Those servers see your IP address, as with any connection. The developer sees none of it.
+The domain name you track or look up, plus standard connection data such as your IP address. It goes directly to the public registry for that zone, or to the registrar when the registry refers the query there. Those servers see your IP address, as with any connection. The developer sees none of it.
 
 **How accurate are the dates?**
 They come from public registry records, which can be incomplete, redacted or delayed. Confirm important dates with your registrar, and do not rely on the app alone to renew a domain.
@@ -143,16 +143,16 @@ Roman Blinkov, a software engineer in Georgia. Domain Radar is an independent to
 
 **Body:** Free on Google Play. No account needed.
 
-**CTA:** `Get it on Google Play`
+**CTA:** `Install from Google Play`
 
 ### Footer and microcopy
 
-- **Footer line:** Domain Radar is made by Blinkov. (link to blinkov.com)
-- **Trademark line:** Google Play and the Google Play logo are trademarks of Google LLC.
+- **Footer line:** Domain Radar is made by Roman Blinkov, individual entrepreneur, Georgia. (link to blinkov.com)
+- **Trademark line:** Android, Google Play and the Google Play logo are trademarks of Google LLC.
 - **Copyright:** © 2026 Roman Blinkov.
 - **Links:** Privacy policy · Contact (contact@blinkov.com) · Русский
 - **Skip link:** Skip to content
-- **Disclaimer (small, above the footer):** Registry data may be incomplete, redacted or delayed. Always confirm renewal dates with your registrar.
+- **Disclaimer (small, above the footer):** Registry data may be incomplete, redacted or delayed, and reminders are best effort, not a guarantee. Always confirm renewal dates with your registrar.
 - **404 H1:** Nothing at this address. **Body:** The page moved or never existed. **Button:** Go to Domain Radar
 
 ### Indexer fields, EN
@@ -176,7 +176,7 @@ Roman Blinkov, a software engineer in Georgia. Domain Radar is an independent to
 
 **H1:** У каждого домена есть срок. Держите все свои на виду.
 
-**Lead:** Domain Radar читает запись реестра по каждому вашему домену, считает дни и напоминает о продлении заранее. Без учётных записей, рекламы и аналитики. Список хранится на вашем устройстве и больше нигде.
+**Lead:** Domain Radar читает запись реестра по каждому вашему домену, считает дни и присылает напоминания до даты. Без учётных записей, рекламы и аналитики. Список хранится только на вашем устройстве; каждый домен проверяется в своём публичном реестре, и реестр видит имя и ваш IP-адрес.
 
 **CTAs:** `Установить из Google Play` · `Как это работает`
 
@@ -237,11 +237,11 @@ Roman Blinkov, a software engineer in Georgia. Domain Radar is an independent to
 
 **Eyebrow:** Приватность
 
-**H2:** О ваших доменах знает приложение. Больше никто.
+**H2:** Разработчик не видит ваши домены.
 
-**Lead:** Список доменов многое говорит о вашем деле. У Domain Radar нет собственного сервера, поэтому этому списку просто некуда уйти.
+**Lead:** Список доменов многое говорит о вашем деле. У Domain Radar нет собственного сервера, поэтому разработчик не получает список. Реестры по-прежнему видят имена, которые вы проверяете.
 
-1. **Ничего не собирается.** Нет учётных записей, рекламы, аналитики и отчётов о сбоях. Разработчик ничего не получает с вашего устройства.
+1. **Разработчик ничего не собирает.** Нет учётных записей, рекламы, аналитики и отчётов о сбоях. Разработчик ничего не получает с вашего устройства.
 2. **Один вид сетевого трафика.** Имя домена, который вы отслеживаете или проверяете, уходит публичному реестру, отвечающему за его зону, и серверу регистратора, если реестр на него ссылается. RDAP работает по HTTPS. WHOIS работает через порт 43, и сам протокол не шифруется.
 3. **Только на устройстве.** Домены, заметки и история запросов лежат в закрытом хранилище приложения. Они исключены из облачных копий и из переноса данных между устройствами.
 
@@ -254,10 +254,10 @@ Roman Blinkov, a software engineer in Georgia. Domain Radar is an independent to
 **H2:** Прямые ответы.
 
 **Domain Radar бесплатный?**
-Да. Приложение бесплатное: без ограничений по числу доменов, без рекламы, без регистрации и без встроенных покупок.
+Да. Эта версия бесплатна: без рекламы, регистрации, ограничения числа доменов и покупок.
 
 **Что именно уходит с телефона?**
-Имя домена, который вы отслеживаете или проверяете, и больше ничего. Оно уходит напрямую публичному реестру этой зоны или регистратору, если реестр на него ссылается. Эти серверы видят ваш IP-адрес, как при любом соединении. Разработчик не видит ничего.
+Имя домена, который вы отслеживаете или проверяете, и обычные данные соединения, например ваш IP-адрес. Оно уходит напрямую публичному реестру этой зоны или регистратору, если реестр на него ссылается. Эти серверы видят ваш IP-адрес, как при любом соединении. Разработчик не видит ничего.
 
 **Насколько точны даты?**
 Даты берутся из публичных записей реестров. Такие записи бывают неполными, скрытыми или запаздывают. Важные сроки сверяйте у регистратора и не полагайтесь при продлении только на приложение.
@@ -290,12 +290,12 @@ Roman Blinkov, a software engineer in Georgia. Domain Radar is an independent to
 
 ### Footer and microcopy
 
-- **Footer line:** Domain Radar сделан в студии Blinkov. (ссылка на blinkov.com)
-- **Trademark line:** Google Play и логотип Google Play являются товарными знаками Google LLC.
+- **Footer line:** Domain Radar сделал Роман Блинков, индивидуальный предприниматель, Грузия. (ссылка на blinkov.com)
+- **Trademark line:** Android, Google Play и логотип Google Play являются товарными знаками Google LLC.
 - **Copyright:** © 2026 Роман Блинков.
 - **Links:** Политика конфиденциальности · Контакты (contact@blinkov.com) · English
 - **Skip link:** К содержанию
-- **Disclaimer:** Данные реестров могут быть неполными, скрытыми или запаздывать. Сроки продления всегда сверяйте у регистратора.
+- **Disclaimer:** Данные реестров могут быть неполными, скрытыми или запаздывать, а напоминания приходят по возможности и не гарантированы. Сроки продления всегда сверяйте у регистратора.
 - **404 H1:** По этому адресу ничего нет. **Body:** Страница переехала или её никогда не было. **Button:** На страницу Domain Radar
 
 ### Indexer fields, RU

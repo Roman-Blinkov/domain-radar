@@ -7,10 +7,12 @@
 - [Home page (Russian)](https://radar.blinkov.com/ru/): Domain Radar — бесплатное приложение для Android, которое следит за сроками регистрации доменов, создаёт напоминания на устройстве и проверяет записи реестров по RDAP и WHOIS без учётных записей, рекламы и аналитики.
 - [Google Play](https://play.google.com/store/apps/details?id=com.blinkov.domainradar): install the app
 - [Privacy policy](https://radar.blinkov.com/privacy-policy.html): Domain Radar collects nothing; the only data leaving the device is the domain name being looked up, sent directly to the public registry or registrar over RDAP or WHOIS.
+- [Terms of use](https://radar.blinkov.com/terms.html): free as-is licence, no warranty, registry data and reminders not guaranteed
+- [Download APK](https://radar.blinkov.com/download.html): the same app as a signed APK, with SHA-256 and signing certificate
 
 ## FAQ
-- Is Domain Radar free? Yes. It is free, with no limits on the number of domains, no ads, no account to create and nothing to buy.
-- What exactly leaves my phone? The domain name you track or look up, and nothing else. It goes directly to the public registry for that zone, or to the registrar when the registry refers the query there. Those servers see your IP address, as with any connection. The developer sees none of it.
+- Is Domain Radar free? Yes. This version is free: no ads, no account, no limit on domains and nothing to buy.
+- What exactly leaves my phone? The domain name you track or look up, plus standard connection data such as your IP address. It goes directly to the public registry for that zone, or to the registrar when the registry refers the query there. Those servers see your IP address, as with any connection. The developer sees none of it.
 - How accurate are the dates? They come from public registry records, which can be incomplete, redacted or delayed. Confirm important dates with your registrar, and do not rely on the app alone to renew a domain.
 - Why do some domains show less data? Some registries redact fields, and some do not offer RDAP. Domain Radar tries RDAP first and falls back to WHOIS, which returns less structured data.
 - Do reminders always arrive on time? Reminders are created on your device by a once-a-day background check. Phones with aggressive battery savers can delay background work. Exclude the app from battery optimisation to keep reminders punctual.

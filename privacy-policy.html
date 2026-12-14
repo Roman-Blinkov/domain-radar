@@ -44,52 +44,78 @@
 <main id="main">
 <div class="wrap tightwrap"><nav class="chips nav-chips" aria-label="Language"><a class="chip" href="#en" lang="en">English</a><a class="chip" href="#ru" lang="ru">Русский</a></nav><div class="doc">
 <h1 id="en">Domain Radar — Privacy Policy</h1>
-<p><em>Effective: 11 December 2026. Applies to the Android app "Domain Radar" (package <code>com.blinkov.radar</code>; the earlier listing used <code>com.blinkov.domainradar</code>).</em></p>
-<p><strong>Short version:</strong> the app has no accounts, no ads, no analytics, no crash reporting and no servers of its own. The developer receives nothing from your device.</p>
-<h2>What leaves your device</h2>
-<p>Only the domain name you look up or track, and only to the public registry responsible for that domain's zone, using RDAP (HTTPS) or classic WHOIS (TCP port 43, which the WHOIS protocol itself does not encrypt). To find the right registry the app downloads the public IANA RDAP bootstrap file (<code>data.iana.org</code>; no personal data is sent) and, for zones without RDAP, asks <code>whois.iana.org</code> for the zone name only (for example "ru"). Lookups go directly from your device to the registry's RDAP server or WHOIS server and, when the registry refers to it (as for many .com and .net lookups, or when RDAP is redirected), to the registrar's RDAP or WHOIS server. These servers see your device's IP address, as with any internet connection, and the domain you queried. The developer does not operate or see any of this traffic. Registries and registrars may log requests under their own policies. The app sends no device identifiers, advertising IDs, location or contacts.</p>
-<h2>What is stored</h2>
-<p>Your tracked domains, notes, dates and lookup history are stored only in the app's private storage on your device. They are excluded from cloud backup and device-to-device transfer. Removing a domain, clearing history, or uninstalling the app deletes them.</p>
-<h2>Notifications</h2>
-<p>Expiry reminders are created locally on your device by a once-a-day background check. The optional notification permission is used for nothing else.</p>
-<h2>Third parties, children, changes</h2>
-<p>No data is sold, shared with third parties, or used for advertising. The app is not directed at children and collects no personal data from anyone. If this policy changes, the new version will be published at this address with a new effective date.</p>
+<p><em>Effective: 14 December 2026. Applies to the Android app "Domain Radar" (package <code>com.blinkov.radar</code>; the earlier listing used <code>com.blinkov.domainradar</code>), to the website radar.blinkov.com and to the APK download on it.</em></p>
+<p><strong>Short version:</strong> the developer collects no personal data through the app. There are no accounts, no ads, no analytics, no crash reporting and no server that receives your data. The app is a lookup tool: the domain names you track or look up are sent from your device to public registry servers run by other parties, and those servers see your IP address.</p>
 <h2>Who is responsible</h2>
-<p>The app is published by Individual Entrepreneur Roman Blinkov, Georgia. The registered address and identification number are in the <a href="https://blinkov.com/legal/">legal notice</a>. Because the app sends nothing to the developer, the developer holds no personal data about its users and has nothing to disclose, correct or delete on request. You control all app data on your own device.</p>
-<h2>This website</h2>
-<p>The site radar.blinkov.com uses no cookies, no JavaScript, no analytics and no third-party fonts or embeds. It is hosted on Firebase Hosting (Google), which handles the IP address, requested URL, browser details and time of each request to deliver pages and protect the service. If you write to the contact address, your message is handled as described in the <a href="https://blinkov.com/privacy/">privacy notice of blinkov.com</a>.</p>
+<p>Roman Blinkov, individual entrepreneur (sole proprietor), Georgia. Address and identification number: <a href="https://blinkov.com/legal/">legal notice</a>. Contact for privacy questions: <a href="mailto:contact@blinkov.com">contact@blinkov.com</a> (the Google Play contact roman@blinkov.com reaches the same person). The developer is the controller only for data from this website and from your e-mails. The app's lookups run on your device at your request; the developer does not receive them.</p>
+<h2>What the app sends, and to whom</h2>
+<ul>
+<li><strong>IANA</strong> (<code>data.iana.org</code>, HTTPS): the app downloads a public list that says which server answers for which domain zone. No domain name is sent. IANA sees your IP address. For some zones without RDAP the app also asks <code>whois.iana.org</code> (port 43, unencrypted) for the zone name only, for example "ru".</li>
+<li><strong>The registry</strong> responsible for the domain's zone (RDAP over HTTPS, or WHOIS over TCP port 43): the domain name you look up or track, and your IP address.</li>
+<li><strong>The registrar</strong>, when the registry refers the query to it: the same.</li>
+</ul>
+<p>Tracked domains are looked up again automatically about once a day in the background. The app sends no device identifiers, advertising ID, location or contacts. Registries and registrars may log requests under their own policies; the developer cannot see or change this. If a domain name could identify a person, it is that person's personal data, so do not enter names you do not want a registry to see.</p>
+<h2>Security of lookups</h2>
+<p>RDAP uses HTTPS. Classic WHOIS on port 43 is not encrypted: anyone on the network path (for example a Wi-Fi operator or an internet provider) can read the query and change the answer. The app labels such results "Via WHOIS (unencrypted)".</p>
+<h2>What is stored on your device</h2>
+<p>Tracked domains, notes, dates and lookup history are kept in the app's private storage on your device only, until you delete them. They are excluded from cloud backup and device-to-device transfer. Delete them by removing a domain, clearing the history, clearing the app's storage in Android settings, or uninstalling the app. The developer cannot delete anything held by registries or registrars; ask them directly.</p>
+<h2>Notifications</h2>
+<p>Expiry reminders are created on your device by the daily background check. The optional notification permission is used for nothing else. A reminder shows the domain name and may be visible on the lock screen, depending on your device settings. Reminders are best effort and not guaranteed.</p>
+<h2>This website and the APK download</h2>
+<p>The site uses no cookies, no local storage, no JavaScript, no analytics and no third-party fonts or embeds, so it shows no consent banner. It runs on a server rented from Oracle Cloud Infrastructure in Italy (Milan), which acts as a hosting processor. The server's reverse proxy and web server process your IP address, the time, the requested address, the response code and your browser details to deliver pages and the APK file and to protect the server against abuse. Legal basis: legitimate interest in running and securing the site (GDPR art. 6(1)(f)). These technical logs are not used for analytics or profiling, are kept only as long as needed for security and troubleshooting, and are then deleted. If you write to contact@blinkov.com, the developer receives your address and message, uses them only to reply and keep a record of the conversation, and keeps them for up to 2 years after the last message (legitimate interest, art. 6(1)(f)).</p>
+<h2>Recipients, sale, transfers</h2>
+<p>Data is not sold and not shared for advertising, including "sale" and "sharing" under the California CCPA/CPRA. Recipients of the data described above are the registries, registrars and IANA (as the app's lookups require) and the hosting provider of this site. Google Play, as distributor, handles installs under Google's own policy; the app sends nothing to Google. Registries and registrars can be located anywhere in the world, so lookups may reach servers outside your country. Website logs are processed in Italy, e-mails in Georgia.</p>
+<h2>Your rights</h2>
+<p>For data the developer holds (website logs, e-mails) you can ask for access, correction, deletion, restriction, a copy, or object to processing, and complain to your data protection authority. This applies under the GDPR and UK GDPR, the Law of Georgia on Personal Data Protection (complaints: Personal Data Protection Service of Georgia), California and other US state laws, and Russian Federal Law No. 152-FZ. Write to contact@blinkov.com; the answer comes within 30 days, and exercising a right has no negative effect on you. Because the app does not send personal data to the developer, no other personal data about your use of it exists on the developer's side.</p>
+<h2>Children</h2>
+<p>The app and site are not directed at children under 16, and the developer does not knowingly collect data from them.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version is published at this address with a new effective date. Material changes are noted on the home page.</p>
 <h2>Contact</h2>
-<p>Questions: <strong><a href="mailto:contact@blinkov.com">contact@blinkov.com</a></strong></p>
+<p><strong><a href="mailto:contact@blinkov.com">contact@blinkov.com</a></strong></p>
 <hr>
 <h1 id="ru">Domain Radar — Политика конфиденциальности</h1>
-<p><em>Действует с 11 декабря 2026 г. Относится к приложению для Android «Domain Radar» (пакет <code>com.blinkov.radar</code>; прежняя страница в Google Play использовала <code>com.blinkov.domainradar</code>).</em></p>
-<p><strong>Коротко:</strong> в приложении нет аккаунтов, рекламы, аналитики, отчётов о сбоях и собственных серверов. Разработчик ничего не получает с вашего устройства.</p>
-<h2>Что покидает устройство</h2>
-<p>Только доменное имя, которое вы проверяете или отслеживаете, и только публичному реестру, отвечающему за зону этого домена, по протоколу RDAP (HTTPS) или классическому WHOIS (TCP, порт 43; сам протокол WHOIS не шифруется). Чтобы найти нужный реестр, приложение скачивает публичный файл IANA RDAP bootstrap (<code>data.iana.org</code>; личные данные не передаются) и для зон без RDAP спрашивает у <code>whois.iana.org</code> только название зоны (например, «ru»). Запросы идут напрямую с вашего устройства на RDAP- или WHOIS-сервер реестра и, когда реестр на него ссылается (как для многих запросов по .com и .net, или при перенаправлении RDAP), на RDAP- или WHOIS-сервер регистратора. Эти серверы видят IP-адрес вашего устройства, как при любом интернет-соединении, и запрошенный домен. Разработчик не управляет этим трафиком и не видит его. Реестры и регистраторы могут вести журналы запросов по своим правилам. Идентификаторы устройства, рекламный ID, местоположение и контакты не передаются.</p>
-<h2>Что хранится</h2>
-<p>Отслеживаемые домены, заметки, даты и история запросов хранятся только в закрытом хранилище приложения на вашем устройстве. Они исключены из облачных копий и переноса данных между устройствами. Удаление домена, очистка истории или удаление приложения стирает их.</p>
+<p><em>Действует с 14 декабря 2026 г. Относится к приложению для Android «Domain Radar» (пакет <code>com.blinkov.radar</code>; прежняя страница в Google Play использовала <code>com.blinkov.domainradar</code>), к сайту radar.blinkov.com и к скачиванию APK с него.</em></p>
+<p><strong>Коротко:</strong> разработчик не собирает персональные данные через приложение. В нём нет учётных записей, рекламы, аналитики, отчётов о сбоях и сервера, который получал бы ваши данные. Приложение проверяет домены: имена, которые вы отслеживаете или проверяете, уходят с вашего устройства на публичные серверы реестров, которыми управляют другие лица, и эти серверы видят ваш IP-адрес.</p>
+<h2>Кто отвечает</h2>
+<p>Роман Блинков, индивидуальный предприниматель, Грузия. Адрес и идентификационный номер указаны в разделе <a href="https://blinkov.com/ru/legal/">«Правовая информация»</a>. Вопросы о данных: <a href="mailto:contact@blinkov.com">contact@blinkov.com</a> (адрес для Google Play, roman@blinkov.com, ведёт к тому же человеку). Разработчик отвечает за данные только как оператор этого сайта и ваших писем. Проверки в приложении выполняются на вашем устройстве по вашему запросу; разработчик их не получает.</p>
+<h2>Что отправляет приложение и кому</h2>
+<ul>
+<li><strong>IANA</strong> (<code>data.iana.org</code>, HTTPS): приложение скачивает публичный список, который говорит, какой сервер отвечает за какую зону. Имя домена не передаётся. IANA видит ваш IP-адрес. Для некоторых зон без RDAP приложение также спрашивает у <code>whois.iana.org</code> (порт 43, без шифрования) только название зоны, например «ru».</li>
+<li><strong>Реестр</strong>, отвечающий за зону домена (RDAP по HTTPS или WHOIS по TCP, порт 43): имя домена, который вы проверяете или отслеживаете, и ваш IP-адрес.</li>
+<li><strong>Регистратор</strong>, если реестр перенаправляет запрос к нему: то же самое.</li>
+</ul>
+<p>Отслеживаемые домены проверяются повторно автоматически примерно раз в сутки в фоне. Приложение не передаёт идентификаторы устройства, рекламный ID, местоположение и контакты. Реестры и регистраторы могут вести журналы запросов по своим правилам; разработчик не видит их и не может на них влиять. Если имя домена позволяет определить человека, оно является его персональными данными, поэтому не вводите имена, которые не хотите показывать реестру.</p>
+<h2>Защита запросов</h2>
+<p>RDAP работает по HTTPS. Классический WHOIS на порту 43 не шифруется: любой участник сети на пути (например, оператор Wi-Fi или интернет-провайдер) может прочитать запрос и подменить ответ. Такие результаты помечены в приложении «Через WHOIS (без шифрования)».</p>
+<h2>Что хранится на вашем устройстве</h2>
+<p>Отслеживаемые домены, заметки, даты и история запросов хранятся только в закрытом хранилище приложения на вашем устройстве, пока вы их не удалите. Они исключены из облачных копий и переноса данных между устройствами. Удалить их можно, убрав домен, очистив историю, очистив хранилище приложения в настройках Android или удалив приложение. Данные, которые хранят реестры и регистраторы, разработчик удалить не может; обращайтесь к ним.</p>
 <h2>Уведомления</h2>
-<p>Напоминания о сроках создаются на устройстве ежедневной фоновой проверкой. Необязательное разрешение на уведомления не используется ни для чего другого.</p>
-<h2>Третьи лица, дети, изменения</h2>
-<p>Данные не продаются, не передаются третьим лицам и не используются для рекламы. Приложение не предназначено для детей и не собирает персональные данные. При изменении политики новая версия будет опубликована по этому адресу с новой датой.</p>
-<h2>Кто отвечает за приложение</h2>
-<p>Приложение публикует индивидуальный предприниматель Роман Блинков, Грузия. Зарегистрированный адрес и идентификационный номер указаны в разделе <a href="https://blinkov.com/ru/legal/">«Правовая информация»</a>. Приложение ничего не отправляет разработчику, поэтому у разработчика нет персональных данных пользователей и по запросу нечего раскрывать, исправлять или удалять. Всеми данными приложения вы управляете на своём устройстве.</p>
-<h2>Этот сайт</h2>
-<p>Сайт radar.blinkov.com не использует cookie, JavaScript, аналитику, сторонние шрифты и встраиваемые элементы. Он размещён на Firebase Hosting (Google); хостинг обрабатывает IP-адрес, запрошенный адрес страницы, сведения о браузере и время каждого запроса, чтобы отдавать страницы и защищать сервис. Если вы пишете на контактный адрес, письмо обрабатывается так, как описано в <a href="https://blinkov.com/ru/privacy/">уведомлении о конфиденциальности сайта blinkov.com</a>.</p>
+<p>Напоминания о сроках создаются на устройстве ежедневной фоновой проверкой. Необязательное разрешение на уведомления не используется ни для чего другого. В напоминании указано имя домена, оно может быть видно на заблокированном экране, в зависимости от настроек устройства. Напоминания приходят по возможности и не гарантированы.</p>
+<h2>Этот сайт и скачивание APK</h2>
+<p>Сайт не использует cookie, локальное хранилище, JavaScript, аналитику, сторонние шрифты и встраиваемые элементы, поэтому баннер согласия не нужен. Он работает на сервере, арендованном у Oracle Cloud Infrastructure в Италии (Милан); Oracle выступает обработчиком как хостинг-провайдер. Обратный прокси и веб-сервер обрабатывают ваш IP-адрес, время, запрошенный адрес, код ответа и сведения о браузере, чтобы отдавать страницы и файл APK и защищать сервер от злоупотреблений. Основание: законный интерес в работе и защите сайта (GDPR, ст. 6(1)(f)). Эти технические журналы не используются для аналитики и профилирования, хранятся только столько, сколько нужно для безопасности и устранения неполадок, и затем удаляются. Если вы пишете на contact@blinkov.com, разработчик получает ваш адрес и письмо, использует их только для ответа и ведения переписки и хранит до 2 лет после последнего письма (законный интерес, ст. 6(1)(f)).</p>
+<h2>Получатели, продажа, передача</h2>
+<p>Данные не продаются и не передаются для рекламы, включая «продажу» и «передачу» в смысле калифорнийского CCPA/CPRA. Получатели описанных выше данных — реестры, регистраторы и IANA (этого требуют проверки в приложении) и хостинг-провайдер сайта. Google Play как магазин обрабатывает установки по собственной политике Google; приложение ничего не отправляет Google. Реестры и регистраторы могут находиться в любой стране, поэтому запросы могут уходить на серверы за пределами вашей страны. Журналы сайта обрабатываются в Италии, письма — в Грузии.</p>
+<h2>Ваши права</h2>
+<p>В отношении данных, которые есть у разработчика (журналы сайта, письма), вы можете запросить доступ, исправление, удаление, ограничение обработки, копию или возразить против обработки и подать жалобу в орган по защите данных. Это относится к GDPR и UK GDPR, Закону Грузии о защите персональных данных (жалобы: Служба защиты персональных данных Грузии), законам Калифорнии и других штатов США и Федеральному закону РФ № 152-ФЗ. Пишите на contact@blinkov.com; ответ придёт в течение 30 дней, использование прав не ухудшает ваше положение. Поскольку приложение не отправляет разработчику персональные данные, других персональных данных о вашем использовании приложения у разработчика нет.</p>
+<h2>Дети</h2>
+<p>Приложение и сайт не предназначены для детей младше 16 лет, и разработчик сознательно не собирает данные о них.</p>
+<h2>Изменения</h2>
+<p>При изменении политики новая версия публикуется по этому адресу с новой датой. О существенных изменениях сообщается на главной странице.</p>
 <h2>Контакты</h2>
-<p>Вопросы: <strong><a href="mailto:contact@blinkov.com">contact@blinkov.com</a></strong></p>
+<p><strong><a href="mailto:contact@blinkov.com">contact@blinkov.com</a></strong></p>
 </div></div>
 </main>
 <footer class="foot">
 <div class="wrap">
 <div class="cols">
-<div><span class="mark"><img src="img/icon.svg" width="28" height="28" alt="">Domain Radar</span><p class="stmt">Registry data may be incomplete, redacted or delayed. Always confirm renewal dates with your registrar.</p></div>
+<div><span class="mark"><img src="img/icon.svg" width="28" height="28" alt="">Domain Radar</span><p class="stmt">Registry data may be incomplete, redacted or delayed, and reminders are best effort, not a guarantee. Always confirm renewal dates with your registrar.</p></div>
 <nav aria-label="Domain Radar"><span class="label">Domain Radar</span>
-<a href="https://play.google.com/store/apps/details?id=com.blinkov.domainradar">Google Play</a><a href="download.html">Download APK</a><a href="privacy-policy.html">Privacy policy</a><a href="ru/" hreflang="ru" lang="ru">Русский</a></nav>
+<a href="https://play.google.com/store/apps/details?id=com.blinkov.domainradar">Google Play</a><a href="download.html">Download APK</a><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="ru/" hreflang="ru" lang="ru">Русский</a></nav>
 <nav aria-label="Blinkov"><span class="label">Blinkov</span>
-<a href="https://blinkov.com/">Domain Radar is made by Blinkov.</a><a href="mailto:contact@blinkov.com">contact@blinkov.com</a><a href="https://blinkov.com/legal/">Legal notice</a></nav>
+<a href="https://blinkov.com/">Domain Radar is made by Roman Blinkov, individual entrepreneur, Georgia.</a><a href="mailto:contact@blinkov.com">contact@blinkov.com</a><a href="https://blinkov.com/legal/">Legal notice</a></nav>
 </div>
-<p class="small">© 2026 Roman Blinkov. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+<p class="small">© 2026 Roman Blinkov. Android, Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </div>
 </footer>
 </body>
