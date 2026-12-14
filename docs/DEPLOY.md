@@ -46,3 +46,6 @@ curl -s https://radar.blinkov.com/privacy-policy.html | head -5
 ```
 
 Rollback: `ssh milan 'rsync -a --delete /opt/sites/radar.bak-<stamp>/ /opt/sites/radar/'`.
+
+## Access
+Since 14 December 2026 radar.blinkov.com is open to everyone in HAProxy on milan (`/opt/headscale/haproxy/haproxy.cfg`; the earlier `radar_public` path list is no longer enforced). The maintenance switch is `~/Projects/oracle/scripts/site-maintenance.sh on|off radar` (`docs/MAINTENANCE.md`); while it is on, the public gets the 503 page instead of the site, including the privacy policy that Google Play checks.
