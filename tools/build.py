@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the Domain Radar site (brand v3, "Lilac", docs/BRAND.md): index.html (EN), ru/index.html (RU),
-brand/index.html (public brand book, rendered from docs/BRAND.md), privacy-policy.html (chrome only, body from
+brand/index.html (brand book, not linked from the site and noindex, rendered from docs/BRAND.md), privacy-policy.html (chrome only, body from
 tools/policy-body.html, never reworded), 404.html, robots.txt, sitemap.xml, llms.txt.
 Run: python3 tools/build.py
 Copy source of truth: docs/COPY-v2.md, parsed here, so a copy edit is a rebuild.
@@ -240,7 +240,7 @@ def header(ui, d, up, home, with_nav=True):
 <a class="skip" href="#main">{html.escape(d["skip"])}</a>
 <header class="top">
 <div class="wrap bar">
-<a class="brand" href="{home}"><img src="{up}img/icon-192.png" width="32" height="32" alt="">Domain Radar</a>
+<a class="brand" href="{home}"><img src="{up}img/icon.svg" width="32" height="32" alt="">Domain Radar</a>
 {nav_html}
 <div class="right">{right}</div>
 </div>
@@ -249,13 +249,12 @@ def header(ui, d, up, home, with_nav=True):
 
 def footer(ui, d, up):
     play_link = f'<a href="{PLAY}">Google Play</a>' if PLAY_LIVE else f'<a role="link" aria-disabled="true">{SOON[d["code"]]}</a>'
-    brand = ui.get("brand", up + "brand/")
     return f"""<footer class="foot">
 <div class="wrap">
 <div class="cols">
-<div><span class="mark"><img src="{up}img/icon-192.png" width="28" height="28" alt="">Domain Radar</span><p class="stmt">{html.escape(d["disc"])}</p></div>
+<div><span class="mark"><img src="{up}img/icon.svg" width="28" height="28" alt="">Domain Radar</span><p class="stmt">{html.escape(d["disc"])}</p></div>
 <nav aria-label="Domain Radar"><span class="label">Domain Radar</span>
-{play_link}<a href="{ui.get("policy", up + "privacy-policy.html")}">{html.escape(ui["policy_label"])}</a><a href="{brand}">{html.escape(ui.get("brand_label", "Brand book"))}</a><a href="{ui["other"]}" hreflang="{ui["other_lang"]}" lang="{ui["other_lang"]}">{ui["other_label"]}</a></nav>
+{play_link}<a href="{ui.get("policy", up + "privacy-policy.html")}">{html.escape(ui["policy_label"])}</a><a href="{ui["other"]}" hreflang="{ui["other_lang"]}" lang="{ui["other_lang"]}">{ui["other_label"]}</a></nav>
 <nav aria-label="Blinkov"><span class="label">Blinkov</span>
 <a href="{STUDIO}">{html.escape(re.sub(r"\s*\(.*", "", d["foot"]))}</a><a href="mailto:{CONTACT}">{CONTACT}</a><a href="{ui["legal_url"]}">{html.escape(ui["legal_label"])}</a></nav>
 </div>
@@ -374,7 +373,7 @@ def build_brand():
     url = BASE + "brand/"
     desc = "Domain Radar brand book, version 3 (Lilac): purpose, colour with measured contrast, typography, the icon, shape, imagery and voice."
     ui2 = dict(ui, other="../", other_label="Domain Radar", other_lang="en", policy="../privacy-policy.html", brand="./")
-    doc = (head("Domain Radar brand book", desc, url, up, ui) + header(ui2, d, up, "../", with_nav=False) +
+    doc = (head("Domain Radar brand book", desc, url, up, ui, robots=True) + header(ui2, d, up, "../", with_nav=False) +
            f'<main id="main">\n<div class="wrap tightwrap"><div class="bb">{toc}<article class="bbody">\n{body}\n</article></div></div>\n</main>\n' + footer(ui2, d, up))
     (ROOT / "brand").mkdir(exist_ok=True)
     (ROOT / "brand" / "index.html").write_text(doc)
@@ -395,7 +394,7 @@ def _alts():
     return "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{BASE}{u}"/>' for h, u in (("en", ""), ("ru", "ru/"), ("x-default", "")))
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod>{_alts()}</url>\n" for u in ("", "ru/"))
-    + f"<url><loc>{BASE}privacy-policy.html</loc><lastmod>{TODAY}</lastmod></url>\n<url><loc>{BASE}brand/</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n")
+    + f"<url><loc>{BASE}privacy-policy.html</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n")
 e, r = D["en"], D["ru"]
 (ROOT / "llms.txt").write_text(f"""# Domain Radar
 
@@ -405,7 +404,6 @@ e, r = D["en"], D["ru"]
 - [Home page (English)]({BASE}): features, screens, privacy and FAQ
 - [Home page (Russian)]({BASE}ru/): {r["llms"]}
 {f"- [Google Play]({PLAY}): install the app" + chr(10) if PLAY_LIVE else ""}- [Privacy policy]({BASE}privacy-policy.html): {e["pllms"]}
-- [Brand book]({BASE}brand/): colours, typography, icon and voice of Domain Radar
 
 ## FAQ
 """ + "".join(f"- {txt(q)} {txt(a)}\n" for q, a in e["faq"]) + f"""

@@ -1,6 +1,6 @@
 # Domain Radar: brand book
 
-Version 3.0, 13 December 2026. Replaces the "Cross-section" (v2, graphite and phosphor) and the neon v1 (cyan,
+Version 3.1, 14 December 2026 (new mark, section 5); 3.0 of 13 December 2026. Replaces the "Cross-section" (v2, graphite and phosphor) and the neon v1 (cyan,
 violet, magenta gradients). This file is the source of truth; the public page `/brand/` and the app theme
 (`app/src/main/java/com/blinkov/whois/ui/theme/Theme.kt` in the app repository) are built from it. If they
 disagree, this file wins and the other one is fixed in the same change.
@@ -136,16 +136,25 @@ Status is never shown by colour alone: every status chip has a word and a number
 
 ## 5. Logo and icon
 
-The mark is a **radar ring with a leaf blip** on a lilac field: one ring, one quarter sweep, one green dot where
-the "signal" is. It says "we keep watch, and your domain is fine".
+The mark is a **countdown ring with a leaf signal** on a lilac field. The ring is three quarters closed: time
+that has passed. In the open quarter sits one green dot: the signal that comes before the date, while there is
+still time. It says "we count the days for you, and we tell you early". Version 3.1 (14 December 2026) replaced
+the v3.0 radar ring with a sweep wedge, which read as a pie chart and lost its green dot below 32 px.
 
-- App icon: lilac square (`#C9B8E8`), ink ring (stroke 4 on a 108 grid), a plum sweep wedge at 35 % opacity, a
-  leaf dot. All inside the 66 dp adaptive-icon safe zone. Files: `brand/app-icon-domain-radar.svg` in the app
-  repository, `img/icon-*.png` on the site.
+- Geometry on a 108 grid, centre (54, 54): ink arc of radius 26, stroke 8, round caps, from 12 o'clock clockwise
+  to 9 o'clock; ink centre dot of radius 6.5; leaf dot of radius 7.5 on the ring's path at 45 degrees in the open
+  quarter (35.6, 35.6). Nothing else: no wedge, no inner ring, no halo. Everything fits the 66 dp adaptive-icon
+  safe zone.
+- App icon: lilac square (`#C9B8E8`) behind the mark; the launcher shape is up to the device. Themed (monochrome)
+  icon: the same three shapes in one colour. Files: `brand/app-icon-domain-radar.svg` and
+  `app/src/main/res/drawable/ic_launcher_*.xml` in the app repository; `img/icon.svg` (rounded square, radius 24
+  on the 108 grid) and `img/icon-192.png` on the site.
+- The mark reads from 16 px (favicon) up; below 24 px keep it on its lilac square, never as a bare outline.
 - Wordmark: "Domain Radar" in Geist 600, ink, with the mark on its left at cap height × 1.6. Minimum clear space:
   the radius of the ring on every side. Minimum size: 24 px for the mark, 96 px wide for the lockup.
 - On night: the same lilac square; the lockup text turns Night text.
-- Don't: recolour the mark, add gradients, glow or shadow, put it on a busy photo, stretch it, rotate the sweep.
+- Don't: recolour the mark, add gradients, glow or shadow, put it on a busy photo, stretch it, rotate it, close
+  the ring or move the green dot out of the open quarter.
 
 ## 6. Shape, space, elevation
 

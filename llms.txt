@@ -7,7 +7,6 @@
 - [Home page (Russian)](https://radar.blinkov.com/ru/): Domain Radar — бесплатное приложение для Android, которое следит за сроками регистрации доменов, создаёт напоминания на устройстве и проверяет записи реестров по RDAP и WHOIS без учётных записей, рекламы и аналитики.
 - [Google Play](https://play.google.com/store/apps/details?id=com.blinkov.domainradar): install the app
 - [Privacy policy](https://radar.blinkov.com/privacy-policy.html): Domain Radar collects nothing; the only data leaving the device is the domain name being looked up, sent directly to the public registry or registrar over RDAP or WHOIS.
-- [Brand book](https://radar.blinkov.com/brand/): colours, typography, icon and voice of Domain Radar
 
 ## FAQ
 - Is Domain Radar free? Yes. It is free, with no limits on the number of domains, no ads, no account to create and nothing to buy.

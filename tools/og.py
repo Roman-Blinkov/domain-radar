@@ -14,9 +14,9 @@ card = f"""<!doctype html><meta charset=utf-8><style>
 html,body{{margin:0;width:1200px;height:630px;background:#C9B8E8;overflow:hidden;color:#1E1B2A;font-family:G}}
 .bg{{position:absolute;inset:0;width:100%;height:100%}}
 .w{{position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:16px;font:600 30px G;letter-spacing:-.02em}}
-.w img{{width:48px;height:48px;border-radius:10px}}
+.w img{{width:52px;height:52px;border-radius:12px;box-shadow:0 0 0 2px #1E1B2A}}
 .t{{position:absolute;left:72px;bottom:72px;width:560px}}
-.k{{font:500 16px GM;letter-spacing:.08em;text-transform:uppercase;color:#4A4558}}
+.k{{font:500 20px G;color:#4A4558}}
 h1{{font-size:62px;line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:16px 0 0}}
 .ph{{position:absolute;right:96px;top:70px;width:290px;border-radius:32px;border:2px solid #1E1B2A;overflow:hidden;background:#fff}}
 .ph img{{display:block;width:100%}}

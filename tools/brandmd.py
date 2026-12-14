@@ -145,7 +145,7 @@ def specimen():
 
 
 def logo(up):
-    ic = f"{up}img/icon-192.png"
+    ic = f"{up}img/icon.svg"
     wm = lambda c, label: f'<div class="lock {c}"><div class="wm"><img src="{ic}" width="36" height="36" alt="">Domain Radar</div><small>{label}</small></div>'
     o = '<div class="lockups">' + wm("on-paper", "On Paper") + wm("on-lilac", "On Lilac") + wm("on-night", "On Night: text turns Night text") + "</div>"
     o += ('<div class="sizes">' + "".join(f'<figure><img src="{ic}" width="{s}" height="{s}" alt="Domain Radar icon at {s} px">{s} px</figure>' for s in (24, 48, 96, 192))
@@ -159,7 +159,7 @@ def logo(up):
     o += card(False, "x-recolor", "Recolour the mark.", alt="Recoloured icon, wrong")
     o += card(False, "x-glow", "Add gradients, glow or shadow.", alt="Icon with glow, wrong")
     o += card(False, "x-stretch", "Stretch or squash it.", alt="Stretched icon, wrong")
-    o += card(False, "x-rotate", "Rotate the sweep or the mark.", alt="Rotated icon, wrong")
+    o += card(False, "x-rotate", "Rotate the mark.", alt="Rotated icon, wrong")
     return o + "</div>"
 
 
