@@ -162,7 +162,7 @@ UI = {
                ogalt="Domain Radar: free Android app that tracks domain expiry dates"),
     "ru": dict(lang="ru", up="../", home="./", other="../", other_label="English", other_lang="en", pre="ru-", locale="ru_RU", alt_locale="en_US",
                nav=[("#features", "Возможности"), ("#how", "Как это работает"), ("#privacy", "Приватность"), ("#faq", "Вопросы")], play_short="Google Play",
-               policy="../privacy-policy.html", policy_label="Политика конфиденциальности", contact="Контакты", legal_label="Правовая информация", legal_url="https://blinkov.com/ru/legal/",
+               policy="../privacy-policy.html", policy_label="Политика конфиденциальности", dl="../download.html", dl_label="Скачать APK", contact="Контакты", legal_label="Правовая информация", legal_url="https://blinkov.com/ru/legal/",
                brand="../brand/", brand_label="Фирменный стиль (EN)", menu="Меню", nav_aria="Основное меню",
                studio_label="Blinkov", ogalt="Domain Radar: бесплатное приложение для Android, следит за сроками доменов"),
 }
@@ -254,7 +254,7 @@ def footer(ui, d, up):
 <div class="cols">
 <div><span class="mark"><img src="{up}img/icon.svg" width="28" height="28" alt="">Domain Radar</span><p class="stmt">{html.escape(d["disc"])}</p></div>
 <nav aria-label="Domain Radar"><span class="label">Domain Radar</span>
-{play_link}<a href="{ui.get("policy", up + "privacy-policy.html")}">{html.escape(ui["policy_label"])}</a><a href="{ui["other"]}" hreflang="{ui["other_lang"]}" lang="{ui["other_lang"]}">{ui["other_label"]}</a></nav>
+{play_link}<a href="{ui.get("dl", up + "download.html")}">{html.escape(ui.get("dl_label", "Download APK"))}</a><a href="{ui.get("policy", up + "privacy-policy.html")}">{html.escape(ui["policy_label"])}</a><a href="{ui["other"]}" hreflang="{ui["other_lang"]}" lang="{ui["other_lang"]}">{ui["other_label"]}</a></nav>
 <nav aria-label="Blinkov"><span class="label">Blinkov</span>
 <a href="{STUDIO}">{html.escape(re.sub(r"\s*\(.*", "", d["foot"]))}</a><a href="mailto:{CONTACT}">{CONTACT}</a><a href="{ui["legal_url"]}">{html.escape(ui["legal_label"])}</a></nav>
 </div>
@@ -350,6 +350,16 @@ def build_policy():
            f'<main id="main">\n<div class="wrap tightwrap"><nav class="chips nav-chips" aria-label="Language"><a class="chip" href="#en" lang="en">English</a><a class="chip" href="#ru" lang="ru">Русский</a></nav><div class="doc">\n{body}</div></div>\n</main>\n' + footer(ui, d, ""))
     (ROOT / "privacy-policy.html").write_text(doc)
 
+def build_download():
+    d, ui = D["en"], UI["en"]
+    meta = json.loads((REPO / "tools" / "download.json").read_text())
+    body = (REPO / "tools" / "download-body.html").read_text().format(href="download/" + meta["file"], **meta)
+    url = BASE + "download.html"
+    ui2 = dict(ui, other="./", other_label="Domain Radar", other_lang="en")
+    doc = (head("Download the Domain Radar APK", "Install Domain Radar for Android from a signed APK file: version, SHA-256 and signing certificate.", url, "", ui) + header(ui2, d, "", "./", with_nav=False) +
+           f'<main id="main">\n<div class="wrap tightwrap"><nav class="chips nav-chips" aria-label="Language"><a class="chip" href="#en" lang="en">English</a><a class="chip" href="#ru" lang="ru">Русский</a></nav><div class="doc">\n{body}</div></div>\n</main>\n' + footer(ui, d, ""))
+    (ROOT / "download.html").write_text(doc)
+
 def build_404():
     d, ui = D["en"], UI["en"]
     h1, b, btn = d["nf"]
@@ -357,7 +367,7 @@ def build_404():
     body = (f'<section class="pagehead"><div class="wrap"><p class="eyebrow"><i class="dot"></i>404</p><h1>{html.escape(h1)}</h1>'
             f'<p class="lead">{html.escape(b)}</p><p class="ctas"><a class="btn" href="{BASE_PATH}">{html.escape(btn)}</a></p>'
             f'<div class="art">{img}</div></div></section>')
-    ui404 = dict(ui, policy=BASE_PATH + "privacy-policy.html", brand=BASE_PATH + "brand/", other=BASE_PATH + "ru/")
+    ui404 = dict(ui, policy=BASE_PATH + "privacy-policy.html", dl=BASE_PATH + "download.html", brand=BASE_PATH + "brand/", other=BASE_PATH + "ru/")
     doc = (head("Page not found | Domain Radar", "Page not found.", BASE, BASE_PATH, ui, robots=True, og=False) + header(ui, d, BASE_PATH, BASE_PATH, with_nav=False) +
            f'<main id="main">\n{body}\n</main>\n' + footer(ui404, d, BASE_PATH))
     (ROOT / "404.html").write_text(doc)
@@ -381,6 +391,7 @@ def build_brand():
 for c in D:
     build(c)
 build_policy()
+build_download()
 build_404()
 build_brand()
 
@@ -394,7 +405,7 @@ def _alts():
     return "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{BASE}{u}"/>' for h, u in (("en", ""), ("ru", "ru/"), ("x-default", "")))
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod>{_alts()}</url>\n" for u in ("", "ru/"))
-    + f"<url><loc>{BASE}privacy-policy.html</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n")
+    + f"<url><loc>{BASE}privacy-policy.html</loc><lastmod>{TODAY}</lastmod></url>\n<url><loc>{BASE}download.html</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n")
 e, r = D["en"], D["ru"]
 (ROOT / "llms.txt").write_text(f"""# Domain Radar
 

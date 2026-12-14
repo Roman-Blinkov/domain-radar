@@ -25,7 +25,7 @@ rsync -a --delete --exclude .DS_Store \
 ssh milan 'chmod -R a+rX /opt/sites/radar'
 ```
 
-Note: `--delete` applies inside the sent directories (`ru`, `brand`, `fonts`, `img`). A stale top-level file has to be removed on `milan` by hand.
+Note: `download/` (the APK and its `.sha256`, see `docs/PUBLISHING.md` in the app repository) is uploaded separately and is not part of this rsync, so it survives a deploy. `--delete` applies inside the sent directories (`ru`, `brand`, `fonts`, `img`). A stale top-level file has to be removed on `milan` by hand.
 
 ## What is published
 
