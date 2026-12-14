@@ -17,7 +17,7 @@ ssh milan 'cp -a /opt/sites/radar /opt/sites/radar.bak-$(date -u +%Y%m%d%H%M%S)'
 
 # 3. publish only the site files
 rsync -a --delete --exclude .DS_Store \
-  index.html 404.html privacy-policy.html robots.txt sitemap.xml llms.txt style.css \
+  index.html 404.html privacy-policy.html download.html robots.txt sitemap.xml llms.txt style.css \
   ru brand fonts img \
   milan:/opt/sites/radar/
 
